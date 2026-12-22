@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI set up in your business | Tuned Tech</title>
+<meta name="description" content="Run a local business and want AI set up for you? Answer a few quick questions and we'll tell you whether we can help.">
+<link rel="canonical" href="https://tunedtech.co/ai/">
+<meta name="robots" content="noindex, follow">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icon-180.png">
+<meta name="theme-color" content="#0b0c0e">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tunedtech.co/ai/">
+<meta property="og:title" content="Want AI set up in your business?">
+<meta property="og:description" content="Tell us about it and we'll tell you whether we can help.">
+<meta property="og:image" content="https://tunedtech.co/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+
+<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-500.woff2" as="font" type="font/woff2" crossorigin>
+
+<!-- Self-contained on purpose: visitors arrive on a phone from Instagram, so
+     this page does not load the 48 KB site stylesheet. Same colours and type. -->
+<style>
+@font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(/assets/fonts/inter-400.woff2) format('woff2'); }
+@font-face { font-family: Inter; font-weight: 500; font-display: swap; src: url(/assets/fonts/inter-500.woff2) format('woff2'); }
+
+:root {
+  color-scheme: dark;
+  --bg: #0b0c0e;
+  --raised: #14161a;
+  --picked: #22252b;
+  --fg: #f2f3f5;
+  --muted: rgba(242, 243, 245, 0.66);
+  --rule: rgba(242, 243, 245, 0.14);
+  --error: #ff9d9d;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 1rem/1.5 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+[hidden] { display: none !important; }
+a { color: inherit; }
+p { margin: 0; }
+
+.page {
+  width: 100%;
+  max-width: 34rem;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-inline: auto;
+  padding: 0 max(1.25rem, env(safe-area-inset-right)) max(1.5rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+}
+main { flex: 1; }
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 4rem;
+  font-size: 0.9375rem;
+}
+.brand img { width: 1.75rem; height: 1.75rem; border-radius: 23%; box-shadow: 0 0 0 1px var(--rule); }
+
+.intro { padding-block: 1rem 2rem; }
+h1, h2, legend { font-weight: 400; letter-spacing: -0.03em; line-height: 1.1; text-wrap: balance; }
+h1 { margin: 0 0 0.875rem; font-size: clamp(2.25rem, 10.5vw, 3.25rem); line-height: 1.04; }
+.intro p { color: var(--muted); font-size: 1.0625rem; max-width: 34ch; }
+
+/* ---------- Steps ---------- */
+.progress { display: flex; gap: 0.3125rem; margin: 0.5rem 0 1.5rem; }
+.progress i { flex: 1; height: 3px; border-radius: 3px; background: var(--rule); transition: background-color 0.3s var(--ease); }
+.progress i.on { background: var(--fg); }
+
+fieldset { border: 0; margin: 0 0 2rem; padding: 0; min-width: 0; }
+.js fieldset { margin: 0; }
+legend { padding: 0; margin-bottom: 1.125rem; font-size: 1.625rem; }
+legend:focus, h2:focus { outline: none; }
+.js fieldset.enter { animation: enter 0.32s var(--ease); }
+@keyframes enter { from { opacity: 0; transform: translateX(12px); } }
+
+.sub { margin: 1.5rem 0 0.75rem; font-weight: 500; }
+.hint { margin: -0.625rem 0 1.125rem; color: var(--muted); font-size: 0.9375rem; }
+
+.options { display: grid; gap: 0.5rem; }
+.options.two { grid-template-columns: 1fr 1fr; }
+.options.four { grid-template-columns: repeat(4, 1fr); }
+.options label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 3.25rem;
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.75rem;
+  background: var(--raised);
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+.options.tall label { min-height: 4rem; font-size: 1.0625rem; }
+.options.four label { justify-content: center; padding-inline: 0.25rem; text-align: center; }
+.options input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.options label:has(:checked) { background: var(--picked); border-color: var(--fg); }
+.options label:has(:focus-visible) { outline: 2px solid var(--fg); outline-offset: 2px; }
+.options:not(.four) label::after {
+  content: "";
+  flex: none;
+  width: 0.375rem;
+  height: 0.6875rem;
+  margin: -0.1875rem 0.1875rem 0 auto;
+  border: solid var(--fg);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  opacity: 0;
+}
+.options:not(.four) label:has(:checked)::after { opacity: 1; }
+@media (hover: hover) { .options label:hover { border-color: var(--muted); } }
+
+.field { display: block; margin-top: 1rem; }
+.field > span { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+.field small { font-size: inherit; font-weight: 400; color: var(--muted); }
+/* 1rem or larger, or iOS zooms the page when the field is tapped. */
+.field input, .field textarea {
+  display: block;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.8125rem 1rem;
+  font: inherit;
+  color: var(--fg);
+  background: var(--raised);
+  border: 1px solid var(--rule);
+  border-radius: 0.75rem;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.field textarea { min-height: 5.5rem; resize: vertical; }
+.field ::placeholder { color: rgba(242, 243, 245, 0.5); opacity: 1; }
+.field input:focus, .field textarea:focus { outline: 2px solid var(--fg); outline-offset: -1px; }
+
+/* Bots tick this; people never see it. */
+.trap { position: absolute; left: -9999px; }
+
+.error { min-height: 1.5rem; margin-top: 0.75rem; color: var(--error); font-size: 0.9375rem; }
+.actions { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
+button { font: inherit; font-weight: 500; color: var(--fg); background: none; border: 0; cursor: pointer; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: 0.5rem; }
+.next { flex: 1; min-height: 3.5rem; border-radius: 0.75rem; background: var(--fg); color: var(--bg); font-size: 1.0625rem; }
+.next:active { transform: translateY(1px); }
+.next[disabled] { opacity: 0.55; cursor: default; }
+.back { min-height: 3.5rem; padding: 0 1.25rem; color: var(--muted); }
+
+.fine { margin-top: 1rem; color: var(--muted); font-size: 0.875rem; }
+
+/* ---------- Sent ---------- */
+.sent { padding-block: 1.5rem 2.5rem; }
+.sent h2 { margin: 0 0 0.875rem; font-size: clamp(2.25rem, 10.5vw, 3.25rem); line-height: 1.04; overflow-wrap: anywhere; }
+.sent > p { color: var(--muted); font-size: 1.0625rem; overflow-wrap: anywhere; }
+.sent dl { margin: 2rem 0 0; border-top: 1px solid var(--rule); }
+.sent dl div { padding: 0.875rem 0; border-bottom: 1px solid var(--rule); }
+.sent dt { color: var(--muted); font-size: 0.875rem; }
+.sent dd { margin: 0.125rem 0 0; overflow-wrap: anywhere; }
+
+footer { padding-top: 2.5rem; color: var(--muted); font-size: 0.8125rem; }
+footer summary { display: inline-block; padding-block: 0.625rem; cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: 0.2em; }
+footer summary::-webkit-details-marker { display: none; }
+footer details p { margin-bottom: 0.75rem; line-height: 1.55; }
+
+@media (min-width: 40rem) { .page { padding-top: 2rem; } .intro { padding-top: 2rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+<script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+<div class="page">
+  <header>
+    <!-- Not a link: this page stands alone and has no way into the main site. -->
+    <div class="brand"><img src="/assets/icon-192.png" alt="" width="28" height="28">Tuned Tech</div>
+  </header>
+
+  <main>
+    <div class="intro" id="intro">
+      <h1>Want AI set up in your business?</h1>
+      <p>Tell us how you work. We'll tell you honestly whether we can help.</p>
+    </div>
+
+    <!-- Same Web3Forms key as /start/. Leads arrive by email at
+         hello.tunedtech@gmail.com with a subject starting "AI lead". -->
+    <form id="form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <input type="hidden" name="access_key" value="6650f551-5154-4eaf-aa69-c686ba56b7af">
+      <input type="hidden" name="subject" value="AI lead from tunedtech.co/ai">
+      <input type="hidden" name="from_name" value="Tuned Tech AI page">
+      <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <div class="progress" id="progress" role="img" aria-label="Question 1 of 6" hidden><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+      <fieldset data-auto>
+        <legend tabindex="-1">Who is this for?</legend>
+        <div class="options tall">
+          <label><input type="radio" name="For" value="My own business">My own business</label>
+          <label><input type="radio" name="For" value="Clients">Clients I work with</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend tabindex="-1" data-clients="What trade are your clients in?">What's your trade?</legend>
+        <div class="options two">
+          <label><input type="radio" name="Trade" value="Renovation">Renovation</label>
+          <label><input type="radio" name="Trade" value="Roofing">Roofing</label>
+          <label><input type="radio" name="Trade" value="Plumbing">Plumbing</label>
+          <label><input type="radio" name="Trade" value="Electrical">Electrical</label>
+          <label><input type="radio" name="Trade" value="Heating and air">Heating and air</label>
+          <label><input type="radio" name="Trade" value="Landscaping">Landscaping</label>
+          <label><input type="radio" name="Trade" value="Restaurant">Restaurant</label>
+          <label><input type="radio" name="Trade" value="Something else">Something else</label>
+        </div>
+        <label class="field" id="otherTrade"><span>Which trade?</span><input type="text" name="Other trade" maxlength="80"></label>
+        <p class="sub" id="teamLabel" data-clients="How many people does a typical client have?">How many people work there?</p>
+        <div class="options four" role="group" aria-labelledby="teamLabel">
+          <label><input type="radio" name="Team size" value="1">Just 1</label>
+          <label><input type="radio" name="Team size" value="2 to 5">2 to 5</label>
+          <label><input type="radio" name="Team size" value="6 to 15">6 to 15</label>
+          <label><input type="radio" name="Team size" value="16 or more">16+</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend tabindex="-1" data-clients="What eats most of their time?">What eats most of your time?</legend>
+        <p class="hint">Pick as many as you like.</p>
+        <div class="options two">
+          <label><input type="checkbox" name="Eats time" value="Quotes and estimates">Quotes and estimates</label>
+          <label><input type="checkbox" name="Eats time" value="Calls and messages">Calls and messages</label>
+          <label><input type="checkbox" name="Eats time" value="Chasing leads">Chasing leads</label>
+          <label><input type="checkbox" name="Eats time" value="Scheduling">Scheduling</label>
+          <label><input type="checkbox" name="Eats time" value="Invoices and payments">Invoices and payments</label>
+          <label><input type="checkbox" name="Eats time" value="Marketing">Marketing</label>
+        </div>
+        <label class="field"><span>In your own words <small>(optional)</small></span>
+          <textarea name="Time in their words" maxlength="600" rows="3" placeholder="What would you hand off tomorrow?"></textarea></label>
+      </fieldset>
+
+      <fieldset>
+        <legend tabindex="-1">What have you tried so far?</legend>
+        <p class="hint">Pick as many as you like.</p>
+        <div class="options">
+          <label><input type="checkbox" name="Tried" value="Nothing yet" data-alone>Nothing yet</label>
+          <label><input type="checkbox" name="Tried" value="ChatGPT or something like it">ChatGPT or something like it</label>
+          <label><input type="checkbox" name="Tried" value="Software for the business">Software for the business</label>
+          <label><input type="checkbox" name="Tried" value="Paid someone to set it up">Paid someone to set it up</label>
+        </div>
+        <label class="field"><span>How did it go? <small>(optional)</small></span>
+          <textarea name="How it went" maxlength="600" rows="2"></textarea></label>
+      </fieldset>
+
+      <fieldset data-auto>
+        <legend tabindex="-1">What's your rough budget?</legend>
+        <div class="options">
+          <label><input type="radio" name="Budget" value="Not sure yet">Not sure yet</label>
+          <label><input type="radio" name="Budget" value="Under $500">Under $500</label>
+          <label><input type="radio" name="Budget" value="$500 to $2,000">$500 to $2,000</label>
+          <label><input type="radio" name="Budget" value="$2,000 to $5,000">$2,000 to $5,000</label>
+          <label><input type="radio" name="Budget" value="Over $5,000">Over $5,000</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend tabindex="-1">Where should we reply?</legend>
+        <label class="field"><span>Your name</span>
+          <input type="text" name="name" autocomplete="name" maxlength="80" enterkeyhint="next"></label>
+        <label class="field"><span>Email, phone or Instagram</span>
+          <input type="text" name="Contact" maxlength="120" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="you@company.com"></label>
+      </fieldset>
+
+      <p class="error" id="error" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="back" id="back" hidden>Back</button>
+        <button type="submit" class="next" id="next">Send</button>
+      </div>
+      <p class="fine" id="fine">We only use this to reply to you. It's delivered to our email by Web3Forms.</p>
+    </form>
+
+    <section class="sent" id="sent" hidden>
+      <h2 tabindex="-1" id="sentTitle"></h2>
+      <p id="sentText"></p>
+      <dl id="sentList"></dl>
+    </section>
+  </main>
+
+  <footer>
+    <details>
+      <summary>Privacy</summary>
+      <p>This page sets no cookies. We count visits and which question people get to, using PostHog, but never your answers or who you are. What you send goes to Tuned Tech LLC by email, delivered by Web3Forms. We use it to reply to you and to work out whether we can help. We don't sell it or add you to a mailing list. To have it deleted, email <a href="mailto:hello.tunedtech@gmail.com">hello.tunedtech@gmail.com</a>.</p>
+    </details>
+    <p>&copy; 2026 Tuned Tech LLC</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('form'), steps = [].slice.call(form.querySelectorAll('fieldset'));
+  var bars = $('progress').children, error = $('error'), next = $('next'), back = $('back');
+  var LAST = steps.length - 1, at = 0, done = false, busy = false, opened = Date.now();
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  /* Counts for the "AI lead form" dashboard in PostHog: opened, question
+     reached, sent. Never what anyone typed or picked. No cookies: the id lasts
+     for this page view only, and the IP is blanked. The token is write-only and
+     meant to be public. Add ?test to the address to keep a visit out of the
+     numbers. Only the live site counts. */
+  var visit = null, reached = 0;
+  function count(event, props) {
+    if (location.hostname !== 'tunedtech.co') return;
+    try {
+      visit = visit || crypto.randomUUID();
+      props = Object.assign({
+        $process_person_profile: false, $geoip_disable: true, $ip: '0.0.0.0',
+        $host: location.hostname, $pathname: location.pathname,
+        test: /[?&]test\b/.test(location.search)
+      }, props);
+      fetch('https://us.i.posthog.com/i/v0/e/', {
+        method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ api_key: 'phc_WsByQYdf6aCbmjk6W3bpzZcIQCw4b65thUpTCDRbnCC', event: event, distinct_id: visit, properties: props })
+      }).catch(function () {});
+    } catch (e) { /* counting must never break the form */ }
+  }
+
+  function val(name) { var el = form.elements[name]; return ((el && el.value) || '').trim(); }
+  function all(name) {
+    return [].map.call(form.querySelectorAll('[name="' + name + '"]:checked'), function (el) { return el.value; }).join(', ');
+  }
+  function trade() { return val('Trade') === 'Something else' ? val('Other trade') : val('Trade'); }
+
+  // What is missing on a step, or '' when it is complete.
+  function missing(i) {
+    if (i === 0 && !val('For')) return 'Pick one to continue.';
+    if (i === 1 && !trade()) return val('Trade') ? 'Type the trade to continue.' : 'Pick a trade to continue.';
+    if (i === 1 && !val('Team size')) return 'Pick a team size to continue.';
+    if (i === 2 && !all('Eats time') && !val('Time in their words')) return 'Pick at least one, or write it in your own words.';
+    if (i === 3 && !all('Tried') && !val('How it went')) return 'Pick at least one to continue.';
+    if (i === 4 && !val('Budget')) return 'Pick one to continue.';
+    if (i === 5 && !val('name')) return 'Add your name so we know who we\'re replying to.';
+    if (i === 5) {
+      var c = val('Contact');
+      var ok = EMAIL.test(c) || /^@[\w.]{2,30}$/.test(c) || (/^[\d\s().+-]+$/.test(c) && c.replace(/\D/g, '').length >= 7);
+      if (!ok) return 'Add an email, a phone number, or an Instagram name starting with @.';
+    }
+    return '';
+  }
+
+  function show(i, moved) {
+    at = i;
+    steps.forEach(function (s, n) { s.hidden = n !== i; s.classList.remove('enter'); });
+    [].forEach.call(bars, function (b, n) { b.className = n <= i ? 'on' : ''; });
+    $('progress').setAttribute('aria-label', 'Question ' + (i + 1) + ' of ' + steps.length);
+    $('intro').hidden = i > 0;
+    back.hidden = i === 0;
+    $('fine').hidden = i !== LAST;
+    next.textContent = i === LAST ? 'Send' : 'Next';
+    error.textContent = '';
+    if (i > reached) { reached = i; count('ai_lead_question_reached', { question: i + 1 }); }
+    if (!moved) return;
+    steps[i].classList.add('enter');
+    window.scrollTo(0, 0);
+    steps[i].querySelector('legend').focus({ preventScroll: true });
+  }
+
+  function forward() {
+    var m = missing(at);
+    if (m) { error.textContent = m; return; }
+    if (at === LAST) return send();
+    // One history entry per question, so a swipe back goes to the previous
+    // question instead of leaving the page and losing the answers.
+    history.pushState({ step: at + 1 }, '');
+    show(at + 1, true);
+  }
+
+  function send() {
+    if (busy) return;
+    for (var i = 0; i < LAST; i++) {
+      var m = missing(i);
+      if (m) { show(i, true); error.textContent = m; return; }
+    }
+    // Nobody answers six questions in four seconds.
+    if (Date.now() - opened < 4000) { error.textContent = 'That was quick. Check your answers and tap Send again.'; return; }
+
+    var contact = val('Contact'), size = val('Team size');
+    var rows = [
+      ['For', val('For')],
+      ['Trade', trade()],
+      ['Team size', size],
+      ['Eats the most time', all('Eats time')],
+      ['In their own words', val('Time in their words')],
+      ['Tried so far', all('Tried')],
+      ['How it went', val('How it went')],
+      ['Budget', val('Budget')]
+    ].filter(function (r) { return r[1]; });
+
+    var data = {
+      access_key: val('access_key'),
+      from_name: val('from_name'),
+      // Readable from the inbox list, and "AI lead" is one search for all of them.
+      subject: 'AI lead: ' + trade() + ', ' + (size === '1' ? '1 person' : size + ' people') +
+        (val('For') === 'Clients' ? ' (for clients)' : ' (own business)'),
+      botcheck: form.elements.botcheck.checked,
+      name: val('name'),
+      Contact: contact
+    };
+    if (EMAIL.test(contact)) data.email = contact;   // makes Reply go to them
+    rows.forEach(function (r) { data[r[0]] = r[1]; });
+
+    busy = true; next.disabled = true; next.textContent = 'Sending'; error.textContent = '';
+    var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 20000);
+
+    fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(data),
+      signal: stop.signal
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (!d.success) throw new Error(d.message); count('ai_lead_sent'); thank(data.name, contact, rows); })
+      .catch(function () {
+        count('ai_lead_send_failed');
+        error.textContent = 'That didn\'t send. Your answers are still here, so tap Send again, or email hello.tunedtech@gmail.com.';
+      })
+      .finally(function () { clearTimeout(timer); busy = false; next.disabled = false; next.textContent = 'Send'; });
+  }
+
+  function thank(name, contact, rows) {
+    var labels = { 'In their own words': 'In your own words' };
+    done = true;
+    form.hidden = true; $('intro').hidden = true; $('sent').hidden = false;
+    $('sentTitle').textContent = 'Got it, ' + name.split(/\s+/)[0] + '.';
+    $('sentText').textContent = 'We\'ll read it and reply to ' + contact + ', whether or not we can help.';
+    rows.forEach(function (r) {
+      var row = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = labels[r[0]] || r[0]; dd.textContent = r[1];
+      row.appendChild(dt); row.appendChild(dd); $('sentList').appendChild(row);
+    });
+    window.scrollTo(0, 0);
+    $('sentTitle').focus({ preventScroll: true });
+  }
+
+  form.addEventListener('submit', function (e) { e.preventDefault(); forward(); });
+  back.addEventListener('click', function () { history.back(); });
+  window.addEventListener('popstate', function (e) {
+    if (!done && !busy) show((e.state && e.state.step) || 0, true);
+  });
+
+  form.addEventListener('change', function (e) {
+    var el = e.target;
+    error.textContent = '';
+    if (el.name === 'Trade') $('otherTrade').hidden = el.value !== 'Something else';
+    if (el.name === 'For') {
+      [].forEach.call(form.querySelectorAll('[data-clients]'), function (t) {
+        t.dataset.own = t.dataset.own || t.textContent;
+        t.textContent = el.value === 'Clients' ? t.dataset.clients : t.dataset.own;
+      });
+    }
+    if (el.name === 'Tried' && el.checked) {     // "Nothing yet" cannot sit beside the others
+      [].forEach.call(form.querySelectorAll('[name="Tried"]'), function (o) {
+        if (o !== el && (el.hasAttribute('data-alone') || o.hasAttribute('data-alone'))) o.checked = false;
+      });
+    }
+  });
+
+  // One-tap questions move on by themselves. Keyboard arrows also fire click,
+  // with detail 0, and must not skip ahead.
+  form.addEventListener('click', function (e) {
+    if (e.target.type !== 'radio' || !e.detail || !steps[at].hasAttribute('data-auto')) return;
+    var from = at;
+    setTimeout(function () { if (at === from && !missing(from)) forward(); }, 220);
+  });
+
+  $('progress').hidden = false;
+  $('otherTrade').hidden = true;
+  form.reset();
+  history.replaceState({ step: 0 }, '');
+  show(0, false);
+  count('ai_lead_opened');
+})();
+</script>
+</body>
+</html>
