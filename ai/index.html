@@ -3,448 +3,181 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AI set up in your business | Tuned Tech</title>
-<meta name="description" content="Run a local business and want AI set up for you? Answer a few quick questions and we'll tell you whether we can help.">
+<title>Which job would you hand off first? | Tuned Tech</title>
+<meta name="description" content="A few questions about how your business runs. We'll tell you whether AI is any use there, and whether we can help.">
 <link rel="canonical" href="https://tunedtech.co/ai/">
 <meta name="robots" content="noindex, follow">
 
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/icon-180.png">
-<meta name="theme-color" content="#cfdcff">
+<meta name="theme-color" content="#101010">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tunedtech.co/ai/">
-<meta property="og:title" content="Want AI set up in your business?">
-<meta property="og:description" content="Tell us about it and we'll tell you whether we can help.">
+<meta property="og:title" content="Which job would you hand off first?">
+<meta property="og:description" content="A few questions about how your business runs. We'll tell you whether we can help.">
 <meta property="og:image" content="https://tunedtech.co/assets/icon-512.png">
 <meta name="twitter:card" content="summary">
 
-<link rel="preload" href="/assets/fonts/figtree-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
 
-<!-- Self-contained on purpose: visitors arrive on a phone from Instagram, so
-     this page loads no other stylesheet or library. The street is drawn in
-     code, in the same style as the @steve2money reels. -->
+<!-- Self-contained on purpose: visitors arrive on a phone from Instagram.
+     Black, white and grey to match the @steve2money reels: a black opening,
+     a plain white quiz, and a light thank-you in the reels' message bubble. -->
 <style>
-@font-face { font-family: Figtree; font-weight: 600; font-display: swap; src: url(/assets/fonts/figtree-600.woff2) format('woff2'); }
-@font-face { font-family: Figtree; font-weight: 700; font-display: swap; src: url(/assets/fonts/figtree-700.woff2) format('woff2'); }
 @font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(/assets/fonts/inter-400.woff2) format('woff2'); }
-@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url(/assets/fonts/instrument-serif-400-italic.woff2) format('woff2'); }
+@font-face { font-family: Inter; font-weight: 600; font-display: swap; src: url(/assets/fonts/inter-600.woff2) format('woff2'); }
+@font-face { font-family: Inter; font-weight: 700; font-display: swap; src: url(/assets/fonts/inter-700.woff2) format('woff2'); }
 
 :root {
   color-scheme: light;
-  --ink: #0b1236;
-  --soft: #566083;
-  --line: #dce3f3;
-  --blue: #2f5bff;
-  --blue-deep: #1c3fd1;
-  --tint: #eef3ff;
-  --error: #c0262d;
-  --out: cubic-bezier(0.22, 1, 0.36, 1);
-  --spring: cubic-bezier(0.34, 1.5, 0.5, 1);
-  --stage: 19rem;
+  --ink: #101010;
+  --paper: #fdfdfd;
+  --soft: #5f5f5f;
+  --line: #dedede;
+  --error: #b3261e;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; background: #dce6ff; }
+html { -webkit-text-size-adjust: 100%; background: var(--paper); }
 body {
   margin: 0;
   min-height: 100vh;
   min-height: 100svh;
-  color: var(--ink);
-  font: 600 1rem/1.35 Figtree, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -webkit-tap-highlight-color: transparent;
-  overflow-x: hidden;
-}
-[hidden] { display: none !important; }
-.defs { position: absolute; }
-a { color: inherit; }
-p { margin: 0; }
-.prose { font: 400 0.9375rem/1.5 Inter, ui-sans-serif, -apple-system, sans-serif; color: var(--soft); }
-
-/* ---------- The street ---------- */
-.stage { position: relative; height: var(--stage); overflow: hidden; transition: height 0.6s var(--out); }
-.step .stage { --stage: 14.5rem; }
-.sky, .sky i, .sky b { position: absolute; inset: 0; }
-.sky { background: linear-gradient(#cfdcff, #eaf0ff 55%, #fdf1e4); }
-.sky i, .sky b { opacity: 0; transition: opacity 1.2s ease; }
-.sky .day { background: linear-gradient(#a9c3ff, #dfe9ff 80%); }
-.sky .gold { background: linear-gradient(#a9bcff, #ffe0bd 62%, #ffc98f); }
-.sky .dusk { background: linear-gradient(#2b3a93, #7a74c9 48%, #f2a995 88%); }
-.sky .night { background: linear-gradient(#070c28, #101a4f 55%, #27378c); }
-[data-time="day"] .day, [data-time="gold"] .gold, [data-time="dusk"] .dusk, [data-time="night"] .night { opacity: 1; }
-/* Placed by hand-picked seed, clear of the message and the moon. */
-.stars { background: radial-gradient(circle at 62.5% 52.8%, #fff 0 0.6px, transparent 1.2px), radial-gradient(circle at 6.0% 64.9%, #cdd9ff 0 0.8px, transparent 1.4px), radial-gradient(circle at 72.9% 43.6%, #fff 0 1px, transparent 1.6px), radial-gradient(circle at 5.4% 58.3%, #fff 0 1px, transparent 1.6px), radial-gradient(circle at 26.4% 50.5%, #fff 0 1px, transparent 1.6px), radial-gradient(circle at 4.9% 38.0%, #fff 0 0.6px, transparent 1.2px), radial-gradient(circle at 22.5% 61.3%, #fff 0 0.6px, transparent 1.2px), radial-gradient(circle at 38.0% 47.4%, #fff 0 0.8px, transparent 1.4px), radial-gradient(circle at 14.9% 47.2%, #fff 0 0.6px, transparent 1.2px), radial-gradient(circle at 50.9% 65.1%, #fff 0 0.6px, transparent 1.2px), radial-gradient(circle at 27.9% 64.1%, #fff 0 1px, transparent 1.6px), radial-gradient(circle at 20.0% 65.7%, #cdd9ff 0 1px, transparent 1.6px), radial-gradient(circle at 57.4% 4.7%, #fff 0 0.6px, transparent 1.2px), radial-gradient(circle at 63.1% 3.0%, #fff 0 0.8px, transparent 1.4px), radial-gradient(circle at 58.4% 55.3%, #fff 0 0.6px, transparent 1.2px), radial-gradient(circle at 89.2% 54.3%, #cdd9ff 0 0.6px, transparent 1.2px), radial-gradient(circle at 20.2% 49.3%, #fff 0 1px, transparent 1.6px), radial-gradient(circle at 48.3% 7.0%, #fff 0 0.6px, transparent 1.2px), radial-gradient(circle at 26.5% 49.3%, #fff 0 0.8px, transparent 1.4px), radial-gradient(circle at 42.4% 59.9%, #fff 0 0.8px, transparent 1.4px), radial-gradient(circle at 51.9% 61.5%, #fff 0 0.6px, transparent 1.2px), radial-gradient(circle at 28.9% 60.7%, #cdd9ff 0 0.6px, transparent 1.2px), radial-gradient(circle at 3.6% 19.2%, #fff 0 0.8px, transparent 1.4px), radial-gradient(circle at 7.8% 13.3%, #cdd9ff 0 0.8px, transparent 1.4px), radial-gradient(circle at 36.8% 59.0%, #cdd9ff 0 0.8px, transparent 1.4px), radial-gradient(circle at 92.9% 39.8%, #fff 0 0.6px, transparent 1.2px), radial-gradient(circle at 89.4% 46.9%, #fff 0 0.6px, transparent 1.2px), radial-gradient(circle at 59.4% 6.8%, #cdd9ff 0 0.6px, transparent 1.2px), radial-gradient(circle at 9.0% 31.0%, #cdd9ff 0 0.8px, transparent 1.4px); }
-.stars.two { background: radial-gradient(circle at 6.3% 61.9%, #fff 0 1.3px, transparent 1.9px), radial-gradient(circle at 35.8% 45.8%, #fff 0 1.3px, transparent 1.9px), radial-gradient(circle at 50.0% 2.9%, #fff 0 1.6px, transparent 2.2px), radial-gradient(circle at 97.4% 58.3%, #fff 0 1.6px, transparent 2.2px), radial-gradient(circle at 91.7% 46.4%, #fff 0 1.6px, transparent 2.2px), radial-gradient(circle at 76.9% 44.2%, #fff 0 1.6px, transparent 2.2px), radial-gradient(circle at 51.8% 50.2%, #cdd9ff 0 1.6px, transparent 2.2px), radial-gradient(circle at 91.3% 33.9%, #fff 0 1.3px, transparent 1.9px); }
-[data-time="night"] .stars { opacity: 0.85; }
-[data-time="night"] .stars.two { animation: twinkle 3.6s 1.2s ease-in-out infinite alternate; }
-@keyframes twinkle { from { opacity: 0.9; } to { opacity: 0.25; } }
-.sun, .moon { position: absolute; border-radius: 50%; transition: transform 1.2s var(--out), opacity 0.8s ease, left 1.2s var(--out); }
-.sun { width: 3.25rem; height: 3.25rem; left: 82%; top: 1rem; background: #fff3cf; box-shadow: 0 0 0 0.75rem rgba(255, 243, 207, 0.35), 0 0 3rem 1rem rgba(255, 236, 184, 0.7); transform: translate(-50%, 1.75rem); }
-[data-time="day"] .sun { transform: translate(-50%, 0.25rem); }
-[data-time="gold"] .sun { transform: translate(-50%, 3.5rem); background: #ffdf9e; }
-[data-time="dusk"] .sun, [data-time="night"] .sun { transform: translate(-50%, 12rem); opacity: 0; }
-.moon { width: 2.5rem; height: 2.5rem; left: 80%; top: 1.5rem; opacity: 0; transform: translate(-50%, 4rem); box-shadow: inset -0.7rem -0.2rem 0 0 #fff4d6; }
-[data-time="night"] .moon { opacity: 1; transform: translate(-50%, 0) rotate(-18deg); }
-
-.street { position: absolute; left: 50%; bottom: 0; width: 100%; aspect-ratio: 620 / 470; transform: translateX(-50%); transform-origin: 50% 100%; transition: transform 0.6s var(--out), bottom 0.6s var(--out); }
-.step .street { transform: translateX(-50%) scale(0.87); bottom: -0.25rem; }
-.street svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-/* Each pale colour has its own dusk and night shade, so the street turns blue
-   after dark instead of grey, and the brand blue stays blue. */
-.far [fill], .awn { transition: fill 1.2s ease; }
-.near { filter: brightness(1); transition: filter 1.2s ease; }
-[data-time="dusk"] .far [fill="#C6D3F6"] { fill: #6f72bd; } [data-time="night"] .far [fill="#C6D3F6"] { fill: #1c2a6b; }
-[data-time="dusk"] .far [fill="#DDE4F5"] { fill: #8f90cf; } [data-time="night"] .far [fill="#DDE4F5"] { fill: #2a3a86; }
-[data-time="dusk"] .far [fill="#B9C6E6"] { fill: #7073b8; } [data-time="night"] .far [fill="#B9C6E6"] { fill: #1f2d70; }
-[data-time="dusk"] .far [fill="#AFC0EA"] { fill: #6a6fb8; } [data-time="night"] .far [fill="#AFC0EA"] { fill: #1b2763; }
-[data-time="dusk"] .far [fill="#C5D0EC"] { fill: #7d80c4; } [data-time="night"] .far [fill="#C5D0EC"] { fill: #223179; }
-[data-time="dusk"] .far [fill="#DFE8FF"] { fill: #8a8bd0; } [data-time="night"] .far [fill="#DFE8FF"] { fill: #253479; }
-[data-time="dusk"] .far [fill="#A9C3B4"] { fill: #5d7c96; } [data-time="night"] .far [fill="#A9C3B4"] { fill: #1d3f5c; }
-[data-time="dusk"] .far [fill="#E9EDF7"] { fill: #a9a3d3; } [data-time="night"] .far [fill="#E9EDF7"] { fill: #36458f; }
-[data-time="dusk"] .far [fill="#C3CCE0"] { fill: #8582bb; } [data-time="night"] .far [fill="#C3CCE0"] { fill: #29377c; }
-[data-time="dusk"] .far [fill="#AEB9D2"] { fill: #6665a5; } [data-time="night"] .far [fill="#AEB9D2"] { fill: #18235a; }
-[data-time="dusk"] .far [fill="#EEF2FB"] { fill: #a29fd8; } [data-time="night"] .far [fill="#EEF2FB"] { fill: #3b4b9c; }
-[data-time="dusk"] .far [fill="#F5F7FD"] { fill: #e3def5; } [data-time="night"] .far [fill="#F5F7FD"] { fill: #a9b6ea; }
-[data-time="night"] .far .roof { fill: #3a4ba6; }
-[data-time="dusk"] .awn { fill: #d5d3f3; } [data-time="night"] .awn { fill: #aab8f0; }
-.van .body { transition: fill 1.2s ease; } [data-time="dusk"] .van .body { fill: #e6e4fa; } [data-time="night"] .van .body { fill: #c3cdf5; }
-[data-time="dusk"] .near { filter: brightness(0.94); }
-[data-time="night"] .near { filter: brightness(0.86); }
-.glow { opacity: 0; transition: opacity 1.2s ease; }
-[data-time="dusk"] .glow { opacity: 0.75; }
-[data-time="night"] .glow { opacity: 1; }
-.cloud { opacity: 0.9; transition: opacity 0.8s; animation: drift 26s ease-in-out infinite alternate; }
-.cloud.c2 { animation-duration: 34s; animation-direction: alternate-reverse; }
-[data-time="dusk"] .cloud { opacity: 0.35; }
-[data-time="night"] .cloud { opacity: 0; }
-@keyframes drift { from { transform: translateX(-14px); } to { transform: translateX(26px); } }
-.signText { font: italic 400 34px "Instrument Serif", Georgia, serif; fill: #fff; }
-.tag { font: 700 11.5px Figtree, sans-serif; fill: #fff; letter-spacing: 0.04em; }
-#sign { transform-origin: 215px 126px; }
-body.live #sign.swing { animation: swing 0.7s var(--out); }
-@keyframes swing { 0% { transform: rotateX(80deg); } 55% { transform: rotateX(-18deg); } 100% { transform: none; } }
-#hours { transform-origin: 306px 265px; }
-#hours.flip { animation: tick 1s var(--out); }
-@keyframes tick { 0% { transform: rotate(0); } 25% { transform: rotate(-14deg); } 60% { transform: rotate(8deg); } 100% { transform: none; } }
-#display use, .note, .mate { transform-box: fill-box; transform-origin: 50% 100%; }
-.live #display use, .live .note, .live .mate { animation: pop 0.5s var(--spring) backwards; }
-@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(0.6); } }
-.van { transform: translateX(420px); transition: transform 1s var(--out); }
-.van.here { transform: none; }
-.note { transition: opacity 0.5s, transform 0.9s cubic-bezier(0.5, 0, 0.8, 0.4); }
-.sent .note { opacity: 0; transform: translate(-150px, 150px) scale(0.2); }
-.mate { transition: opacity 0.6s; }
-.sent .mate { opacity: 0; }
-
-.brand { position: absolute; z-index: 2; top: max(0.875rem, env(safe-area-inset-top)); left: 1.25rem; display: flex; align-items: center; gap: 0.5rem; font-size: 0.9375rem; transition: color 1s, opacity 0.3s; }
-.step .brand { opacity: 0; }
-.brand img { width: 1.625rem; height: 1.625rem; border-radius: 26%; }
-[data-time="dusk"] .brand, [data-time="night"] .brand { color: #fff; }
-
-/* ---------- The sheet ---------- */
-.sheet {
-  position: relative;
-  z-index: 3;
   display: flex;
   flex-direction: column;
-  min-height: calc(100vh - 17.5rem);
-  min-height: calc(100svh - 17.5rem);
-  margin-top: -1.5rem;
-  padding: 1.5rem 1.25rem max(1rem, env(safe-area-inset-bottom));
-  background: #fff;
-  border-radius: 1.75rem 1.75rem 0 0;
-  box-shadow: 0 -0.5rem 2rem rgba(11, 18, 54, 0.12);
-}
-.step .sheet { padding-top: 0.75rem; min-height: calc(100vh - 13rem); min-height: calc(100svh - 13rem); }
-form { flex: 1; }
-h1 { margin: 0 0 0.625rem; font-size: clamp(2rem, 9.2vw, 2.625rem); font-weight: 700; line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }
-.intro { margin-bottom: 1.5rem; }
-.intro p { font-size: 1.0625rem; text-wrap: balance; }
-
-.bar { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; margin-bottom: 0.625rem; }
-.back { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-left: -0.75rem; border-radius: 50%; }
-.back svg { width: 1.375rem; height: 1.375rem; }
-.track { flex: 1; height: 0.375rem; border-radius: 1rem; background: #e6ecfa; overflow: hidden; }
-.track i { display: block; height: 100%; border-radius: inherit; background: var(--blue); transform-origin: 0 50%; transition: transform 0.6s var(--out); }
-.count { font-size: 0.8125rem; color: var(--soft); font-variant-numeric: tabular-nums; }
-
-fieldset { border: 0; margin: 0 0 2rem; padding: 0; min-width: 0; }
-.js fieldset { margin: 0; }
-legend { padding: 0; margin-bottom: 1rem; font-size: 1.625rem; font-weight: 700; line-height: 1.12; letter-spacing: -0.028em; text-wrap: balance; }
-.js fieldset:first-of-type legend { font-size: 1.0625rem; letter-spacing: -0.01em; margin-bottom: 0.75rem; }
-legend:focus, h2:focus { outline: none; }
-fieldset.enter .options > label, fieldset.enter .field, fieldset.enter legend { animation: rise 0.45s var(--out) backwards; animation-delay: calc(var(--i, 0) * 28ms); }
-@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
-.js legend + .field { margin-top: 0; }
-.hint { margin: -0.625rem 0 1rem; }
-
-.options { display: grid; gap: 0.5rem; }
-.options.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.options label {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  min-height: 3.5rem;
-  padding: 0.5rem 0.875rem;
-  border-radius: 1rem;
-  background: #fff;
-  box-shadow: inset 0 0 0 1.5px var(--line), 0 1px 2px rgba(11, 18, 54, 0.04);
-  line-height: 1.2;
-  cursor: pointer;
-  transition: background-color 0.15s, box-shadow 0.15s, transform 0.2s var(--out);
-}
-.options.two label { padding-inline: 0.625rem 0.5rem; font-size: 0.9375rem; }
-.options label:active { transform: scale(0.97); }
-.options label > svg { flex: none; width: 2.25rem; height: 2.25rem; transition: transform 0.35s var(--spring); }
-.options input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.options label:has(:checked) { background: var(--tint); box-shadow: inset 0 0 0 2px var(--blue); }
-.options label:has(:checked) > svg { transform: scale(1.12) rotate(-4deg); }
-.options label:has(:focus-visible) { outline: 3px solid rgba(47, 91, 255, 0.35); outline-offset: 2px; }
-@media (hover: hover) { .options label:not(:has(:checked)):hover { box-shadow: inset 0 0 0 1.5px #a9bcf2, 0 4px 12px rgba(11, 18, 54, 0.06); } }
-.dot { flex: none; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; margin-left: auto; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #c3cfeb; color: transparent; transition: background-color 0.15s, box-shadow 0.15s; }
-.dot svg { width: 1.125rem; height: 1.125rem; }
-.many .dot { border-radius: 0.4375rem; }
-:checked + .dot, :checked ~ .dot { background: var(--blue); box-shadow: none; color: #fff; }
-.people { display: flex; width: 5.5rem; height: 1.95rem; }
-.people svg { width: 100%; height: 100%; }
-
-.field { display: block; margin-top: 1rem; }
-.field > span { display: block; margin-bottom: 0.4375rem; }
-.field small { font: 400 0.875rem Inter, sans-serif; color: var(--soft); }
-/* 1rem or larger, or iOS zooms the page when the field is tapped. */
-.field input, .field textarea {
-  display: block;
-  width: 100%;
-  min-height: 3.5rem;
-  padding: 0.9375rem 1rem;
-  font: 600 1.0625rem/1.4 Figtree, sans-serif;
+  padding: 0 max(1.25rem, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(1.25rem, env(safe-area-inset-left));
+  background: var(--paper);
   color: var(--ink);
-  background: #f5f8ff;
-  border: 0;
-  border-radius: 1rem;
-  box-shadow: inset 0 0 0 1.5px var(--line);
-  -webkit-appearance: none;
-  appearance: none;
-  transition: box-shadow 0.15s, background-color 0.15s;
+  font: 400 1rem/1.45 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: -.012em;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
 }
-.field textarea { min-height: 5rem; resize: vertical; }
-.field ::placeholder { color: #6c769a; opacity: 1; font-weight: 600; }
-.field input:focus, .field textarea:focus { outline: none; background: #fff; box-shadow: inset 0 0 0 2px var(--blue), 0 0 0 4px rgba(47, 91, 255, 0.14); }
+[hidden] { display: none !important; }
+main, footer, .bar { width: 100%; max-width: 68rem; margin-inline: auto; }
+main { flex: 1; }
 
-/* Bots tick this; people never see it. */
+.bar { display: flex; align-items: center; gap: .75rem; height: 3.75rem; }
+.back { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-left: -.8rem; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.back svg { width: 1.4rem; }
+.track { flex: 1; display: flex; gap: .25rem; }
+.track i { flex: 1; height: .25rem; background: var(--line); }
+.track i.on { background: var(--ink); }
+
+h1, h2 { margin: 0; font-weight: 700; font-size: clamp(2.1rem, 10.2vw, 2.75rem); line-height: 1.04; letter-spacing: -.05em; text-wrap: balance; }
+h1:focus, h2:focus { outline: none; }
+.sub { margin: .9rem 0 0; color: var(--soft); font-size: 1.0625rem; max-width: 36ch; text-wrap: pretty; }
+.ask { padding: .75rem 0 1.5rem; }
+html:not(.js) .step { margin-bottom: 2.5rem; }
+
+/* One sheet with ruled rows, not a stack of cards. The 1px gaps are the rules. */
+.options { display: grid; gap: 1px; background: var(--line); border: 2px solid var(--ink); border-radius: 1.125rem; overflow: hidden; }
+.options.two { grid-template-columns: 1fr 1fr; }
+.options.two .wide { grid-column: 1 / -1; }
+.options label { position: relative; display: flex; align-items: center; min-height: 3.25rem; padding: .7rem 1.1rem; background: var(--paper); font-weight: 600; font-size: 1.0625rem; line-height: 1.25; letter-spacing: -.02em; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.options.two label { padding-inline: 1rem; }
+.options input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.options label:has(:checked) { background: var(--ink); color: #fff; }
+.options label:has(:focus-visible) { box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 5px var(--ink); }
+.options label:has(:checked:focus-visible) { box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 0 5px #fff; }
+@media (hover: hover) { .options label:not(:has(:checked)):hover { background: #f0f0f0; } }
+
+.field { display: block; margin-top: 1.1rem; font-weight: 600; letter-spacing: -.01em; }
+.field:first-child { margin-top: 0; }
+.field small { font-weight: 400; font-size: inherit; color: var(--soft); }
+.field input, .field textarea { display: block; width: 100%; margin-top: .45rem; padding: .85rem 1rem; border: 2px solid var(--ink); border-radius: .75rem; background: #fff; color: var(--ink); font: 400 1.0625rem/1.4 Inter, sans-serif; resize: vertical; -webkit-appearance: none; appearance: none; }
+.field input:focus, .field textarea:focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.error { margin: .9rem 0 0; color: var(--error); font-weight: 600; }
+.error:empty { display: none; }
+.next { display: block; width: 100%; min-height: 3.5rem; margin-top: 1rem; border: 0; border-radius: .75rem; background: var(--ink); color: #fff; font: 700 1.125rem/1 Inter, sans-serif; letter-spacing: -.02em; cursor: pointer; }
+.next:disabled { opacity: .55; cursor: default; }
+.next:focus-visible, .back:focus-visible, summary:focus-visible, a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.next:focus-visible { outline-color: var(--ink); }
+.fine { margin: .8rem 0 0; color: var(--soft); font-size: .9375rem; }
 .trap { position: absolute; left: -9999px; }
 
-.error { color: var(--error); font-size: 0.9375rem; }
-.error:not(:empty) { padding-top: 0.75rem; }
-button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid rgba(47, 91, 255, 0.45); outline-offset: 2px; border-radius: 0.5rem; }
-.next {
-  display: block;
-  width: 100%;
-  min-height: 3.5rem;
-  margin-top: 1rem;
-  border-radius: 1rem;
-  background: var(--blue);
-  color: #fff;
-  font-size: 1.0625rem;
-  font-weight: 700;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 3px 0 var(--blue-deep), 0 10px 20px rgba(47, 91, 255, 0.22);
-  transition: transform 0.12s, box-shadow 0.12s, background-color 0.15s;
-}
-.next:focus-visible { border-radius: 1rem; }
-.next:active { transform: translateY(3px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 0 0 var(--blue-deep), 0 4px 10px rgba(47, 91, 255, 0.22); }
-.next[disabled] { cursor: default; background: #6f8cf5; }
-.fine { margin-top: 1rem; font-size: 0.875rem; }
+footer { padding: 2.5rem 0 1.25rem; color: var(--soft); font-size: .875rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1.5rem; }
+footer p { margin: 0; }
+footer details[open] { flex-basis: 100%; }
+footer details p { margin: .5rem 0 .75rem; max-width: 65ch; }
+summary { cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: .2em; }
+summary::-webkit-details-marker { display: none; }
+a { color: inherit; }
 
-footer { padding-top: 1.5rem; font-size: 0.8125rem; }
-footer .line { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-footer summary { display: inline-block; padding-block: 0.625rem; cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: 0.2em; }
-footer summary::-webkit-details-marker { display: none; }
-footer details p { margin-bottom: 0.75rem; }
+/* Opening */
+.dark, .dark body { background: var(--ink); color: #fff; color-scheme: dark; }
+.dark footer { color: #a3a3a3; }
+.intro { display: flex; flex-direction: column; justify-content: space-between; gap: 2.25rem; min-height: calc(100vh - 5.5rem); min-height: calc(100svh - 5.5rem); padding-top: 2.75rem; }
+.intro h1 { font-size: clamp(2.4rem, 12.8vw, 4rem); line-height: 1.02; letter-spacing: -.06em; }
+.intro h1 span { display: block; white-space: nowrap; color: #7d7d7d; }
+.intro h1 span:last-child { color: #fff; }
+.intro p { margin: 0; font-size: 1.125rem; line-height: 1.45; color: #cfcfcf; max-width: 36ch; text-wrap: pretty; }
+.start { display: none; }
+.js .start { display: block; background: #fff; color: var(--ink); margin-top: 1.5rem; }
+.start:focus-visible { outline-color: #fff; }
+.intro + form { margin-top: 0; }
 
-/* ---------- Sent: the whole page becomes the street at night ---------- */
-.thanks { position: absolute; z-index: 4; inset: 0 0 auto; padding: max(5.25rem, 15vh) 1.5rem 0; color: #fff; text-align: center; pointer-events: none; }
-.thanks > * { pointer-events: auto; animation: rise 0.8s var(--out) backwards; }
-.thanks h2 { margin: 0 auto; max-width: 14ch; font-size: clamp(2.5rem, 11.5vw, 4.5rem); font-weight: 700; line-height: 1; letter-spacing: -0.04em; overflow-wrap: anywhere; text-wrap: balance; animation-delay: 0.5s; }
-.thanks .lead { margin: 1rem auto 0; max-width: 24ch; font-size: clamp(1.1875rem, 5.2vw, 1.5rem); line-height: 1.3; letter-spacing: -0.015em; animation-delay: 0.65s; text-wrap: balance; }
-.thanks .where { margin: 0.875rem auto 0; max-width: 34ch; color: #c5d0f7; overflow-wrap: anywhere; animation-delay: 0.8s; text-wrap: balance; }
-.sent .stage { --stage: 100vh; --stage: 100svh; min-height: 36rem; }
-.sent .street { transform: translateX(-50%); bottom: 2.5rem; }
-.sent .sheet { display: none; }
+/* Sent */
+.thanks { padding: clamp(2.75rem, 9vh, 6rem) 0 1rem; }
+.thanks h2 { font-size: clamp(3.25rem, 17vw, 4.5rem); letter-spacing: -.06em; line-height: .98; overflow-wrap: anywhere; }
+.note { margin: 1.75rem 0 0; padding: 1.35rem 1.4rem 1.45rem; background: #ededed; border-radius: 1.75rem 1.75rem 1.75rem .4rem; transform-origin: 0 100%; font-size: 1.125rem; line-height: 1.45; }
+.note p { margin: 0; overflow-wrap: anywhere; text-wrap: pretty; }
+.note p + p { margin-top: .8rem; }
+.note .big { font-weight: 700; font-size: 1.5rem; line-height: 1.2; letter-spacing: -.04em; text-wrap: balance; }
+.recap { margin-top: 1.5rem; }
+.recap summary { font-weight: 600; }
+.sent-list { margin: 1rem 0 0; border-top: 1px solid var(--line); }
+.sent-list div { padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.sent-list dt { color: var(--soft); font-size: .9375rem; }
+.sent-list dd { margin: .1rem 0 0; font-weight: 600; letter-spacing: -.015em; overflow-wrap: anywhere; }
 
-@media (max-width: 22.5rem) {
-  .options.two label { gap: 0.4375rem; padding-inline: 0.5rem 0.25rem; font-size: 0.875rem; }
-  .options.two label > svg { width: 1.75rem; height: 1.75rem; }
-}
-@media (max-height: 40rem) and (max-width: 55.99rem) {
-  .street { transform: translateX(-50%) scale(0.86); }
-  :root { --stage: 14rem; }
-  .step .stage { --stage: 11.5rem; }
-  .step .street { transform: translateX(-50%) scale(0.72); }
-  .step .sheet { min-height: calc(100svh - 10rem); }
-}
-@media (min-width: 34rem) and (max-width: 55.99rem) {
-  .street { width: 27rem; }
-  .sheet > * { width: 100%; max-width: 31rem; margin-inline: auto; }
-}
+/* Wide screens: question on the left, answers on the right. */
 @media (min-width: 56rem) {
-  body:not(.sent) { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(28rem, 1fr); }
-  .stage, .step .stage { --stage: 100vh; position: sticky; top: 0; }
-  .street, .step .street { width: min(100%, 47rem); transform: translateX(-50%); bottom: 8vh; }
-  .brand { top: 2rem; left: 2.25rem; font-size: 1.0625rem; }
-  .brand img { width: 2rem; height: 2rem; }
-  .sun { width: 5rem; height: 5rem; top: 12vh; }
-  .sheet, .step .sheet { min-height: 100vh; margin: 0; padding: 14vh clamp(2.5rem, 6vw, 6rem) 1.5rem; border-radius: 0; box-shadow: none; }
-  .step .sheet { padding-top: 12vh; }
-  .sheet > * { width: 100%; max-width: 31rem; margin-inline: auto; }
-  h1 { font-size: 3.25rem; }
-  legend { font-size: 2rem; }
-  .sent .stage { position: relative; }
-  .sent .street { width: min(46rem, 88vh); bottom: 6vh; }
-  .thanks { padding-top: 11vh; }
-  .thanks .where { max-width: 46ch; }
+  .bar { height: 6rem; }
+  .step, .thanks { display: grid; grid-template-columns: 1fr 1fr; column-gap: 5rem; align-items: start; }
+  .ask { padding: 0; }
+  h1, h2 { font-size: 3.5rem; }
+  .sub { font-size: 1.1875rem; margin-top: 1.25rem; }
+  .send { margin-left: calc(50% + 2.5rem); }
+  .options label { min-height: 3.6rem; }
+  .intro { display: grid; grid-template-columns: 1fr 1fr; column-gap: 5rem; align-items: end; align-content: center; min-height: calc(100svh - 6rem); padding: 0; }
+  .intro h1 { font-size: 4.75rem; }
+  .intro p { font-size: 1.25rem; }
+  .thanks { align-content: center; min-height: calc(100svh - 6rem); padding: 0; }
+  .thanks h2 { font-size: 5.5rem; }
+  .note { margin-top: 0; }
 }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: no-preference) {
+  .options label { transition: background-color .12s, color .12s; }
+  html, body { transition: background-color .3s; }
+  /* One pass down the list: each line lights up, then dims for the next. */
+  .js .intro h1 span { animation: line .75s calc(var(--n) * .3s) both; }
+  .js .intro h1 span:last-child { animation-name: last; }
+  .note { animation: pop .45s .15s cubic-bezier(.2, 1.3, .4, 1) both; }
+  @keyframes line { from { opacity: 0; color: #fff; } 15%, 45% { opacity: 1; color: #fff; } to { opacity: 1; color: #7d7d7d; } }
+  @keyframes last { from { opacity: 0; } 15%, to { opacity: 1; } }
+  @keyframes pop { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+}
 </style>
-<script>document.documentElement.className = 'js';</script>
+<script>document.documentElement.className = 'js dark';</script>
 </head>
-<body data-time="morning">
-
-<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="gNavy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#26358A"/><stop offset="1" stop-color="#16225E"/></linearGradient>
-    <linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B7FFF"/><stop offset="1" stop-color="#2F5BFF"/></linearGradient>
-    <linearGradient id="gPale" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F6FF"/><stop offset="1" stop-color="#D3DEFF"/></linearGradient>
-    <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#FFBF47"/></linearGradient>
-    <radialGradient id="gWarm" cx=".5" cy=".25" r=".95"><stop offset="0" stop-color="#FFF8E8"/><stop offset=".6" stop-color="#FFE9BD"/><stop offset="1" stop-color="#F6CF8A"/></radialGradient>
-    <radialGradient id="gGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE3A3" stop-opacity=".95"/><stop offset="1" stop-color="#FFE3A3" stop-opacity="0"/></radialGradient>
-    <linearGradient id="gSpill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFDf9C" stop-opacity=".6"/><stop offset="1" stop-color="#FFDf9C" stop-opacity="0"/></linearGradient>
-    <linearGradient id="gAwn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1236" stop-opacity="0"/><stop offset="1" stop-color="#0B1236" stop-opacity=".22"/></linearGradient>
-    <pattern id="pStripe" width="68" height="60" patternUnits="userSpaceOnUse" x="45"><rect width="34" height="60" fill="#2F5BFF"/><rect x="34" width="34" height="60" class="awn" fill="#EAF0FF"/></pattern>
-
-    <symbol id="i-renovation" viewBox="0 0 64 64">
-      <path d="M50 17h5a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H36a3 3 0 0 0-3 3v4" fill="none" stroke="#8FA3D9" stroke-width="4" stroke-linecap="round"/>
-      <rect x="8" y="8" width="44" height="18" rx="6" fill="url(#gBlue)"/><rect x="12" y="11.5" width="34" height="3.5" rx="1.75" fill="#fff" opacity=".45"/>
-      <rect x="27.5" y="40" width="11" height="19" rx="4.5" fill="url(#gNavy)"/><path d="M14 26v9a3 3 0 0 0 6 0v-9z" fill="#2F5BFF"/>
-    </symbol>
-    <symbol id="i-roofing" viewBox="0 0 64 64">
-      <rect x="43" y="10" width="8" height="16" rx="1.5" fill="#D9825B"/>
-      <path d="M12 32h40v23a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3z" fill="url(#gPale)"/>
-      <path d="M32 7 61 33.500a2 2 0 0 1-1.3 3.500H4.300A2 2 0 0 1 3 33.500z" fill="url(#gBlue)"/>
-      <path d="M21.5 20.500h21M12.5 28.700h39" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M27 20.500v8M37 20.500v8M20 28.700V37M32 28.700V37M44 28.700V37" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
-      <path d="M27 58V46.500a5 5 0 0 1 10 0V58z" fill="url(#gNavy)"/>
-    </symbol>
-    <symbol id="i-plumbing" viewBox="0 0 64 64">
-      <rect x="25" y="13" width="6" height="12" fill="#8FA3D9"/><rect x="16" y="8" width="24" height="7" rx="3.5" fill="url(#gNavy)"/>
-      <path d="M10 24h27c9.4 0 17 7.6 17 17v3H42v-2.500a4.5 4.5 0 0 0-4.5-4.500H10z" fill="url(#gBlue)"/><path d="M12 27.500h25c4 0 7.5 1.6 10 4" stroke="#fff" stroke-opacity=".5" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-      <rect x="5" y="20" width="7" height="21" rx="2.5" fill="url(#gNavy)"/><rect x="40" y="43" width="16" height="4.5" rx="2" fill="url(#gNavy)"/>
-      <path d="M48 50.500c3 3.7 4.5 5.7 4.5 7.500a4.5 4.5 0 0 1-9 0c0-1.8 1.5-3.8 4.5-7.500z" fill="#7FA2FF"/>
-    </symbol>
-    <symbol id="i-electrical" viewBox="0 0 64 64">
-      <path d="M32 5c11.6 0 20 8.7 20 19.6 0 7-3.5 11.4-6.7 15.100C43 42.4 42 44.5 42 47H22c0-2.5-1-4.6-3.3-7.300C15.5 36 12 31.6 12 24.6 12 13.7 20.4 5 32 5z" fill="url(#gGold)"/>
-      <path d="M19.5 24c0-6.5 4.6-11.3 10.5-12" stroke="#fff" stroke-opacity=".8" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <path d="M34.5 17 25 30.500h6.500L29.5 41 39 27.500h-6.500z" fill="#16225E"/>
-      <rect x="22" y="47" width="20" height="5" rx="2.5" fill="#8FA3D9"/><path d="M24 53.500h16l-2 4.200a3 3 0 0 1-2.7 1.800h-6.600a3 3 0 0 1-2.7-1.800z" fill="url(#gNavy)"/>
-    </symbol>
-    <symbol id="i-hvac" viewBox="0 0 64 64">
-      <path d="M12 53h8v5h-8zM44 53h8v5h-8z" fill="#16225E"/><rect x="4" y="11" width="56" height="43" rx="7" fill="url(#gPale)"/><path d="M4 18a7 7 0 0 1 7-7h42a7 7 0 0 1 7 7v1H4z" fill="url(#gBlue)"/>
-      <circle cx="25" cy="36.5" r="14" fill="url(#gNavy)"/><g fill="#8FB0FF"><path id="blade" d="M25 35c-3-3.5-3-8 1.5-10 3.5 2.5 3 7 0 10z"/><use href="#blade" transform="rotate(120 25 36.5)"/><use href="#blade" transform="rotate(240 25 36.5)"/></g><circle cx="25" cy="36.5" r="2.6" fill="#fff"/>
-      <path d="M45 29h9M45 35h9M45 41h9" stroke="#8FA3D9" stroke-width="3" stroke-linecap="round"/><circle cx="46" cy="48" r="1.8" fill="#FFBF47"/>
-    </symbol>
-    <symbol id="i-landscaping" viewBox="0 0 64 64">
-      <ellipse cx="32" cy="57" rx="24" ry="4" fill="#CFE3D2"/><path d="M29.5 34h5l1 23h-7z" fill="#8C6A48"/><path d="M32 45l8-7" stroke="#8C6A48" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="21" cy="29" r="12" fill="#4E8F62"/><circle cx="43" cy="28" r="12.5" fill="#4E8F62"/><circle cx="32" cy="19" r="14" fill="#62A877"/><circle cx="30" cy="31" r="10" fill="#57996B"/><path d="M23 15c1.5-3.5 4.5-5.5 8-6" stroke="#fff" stroke-opacity=".5" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="i-restaurant" viewBox="0 0 64 64">
-      <circle cx="32" cy="15" r="4.5" fill="url(#gGold)"/><path d="M8 45c0-14.5 10.5-26 24-26s24 11.5 24 26z" fill="url(#gBlue)"/><path d="M15 39c1.3-6.5 5.3-11.2 11-13.2" stroke="#fff" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <rect x="4" y="46" width="56" height="6" rx="3" fill="url(#gNavy)"/><path d="M14 52h36l-3 4.500H17z" fill="#8FA3D9"/>
-    </symbol>
-    <symbol id="i-other" viewBox="0 0 64 64">
-      <path d="M22 21v-6a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v6" fill="none" stroke="#8FA3D9" stroke-width="4.5"/>
-      <path d="M12 20h40l6 13H6z" fill="url(#gBlue)"/><path d="M6 33h52v18a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5z" fill="url(#gNavy)"/>
-      <rect x="15" y="29" width="8" height="11" rx="2" fill="url(#gGold)"/><rect x="41" y="29" width="8" height="11" rx="2" fill="url(#gGold)"/><path d="M15 24h34" stroke="#fff" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="i-quotes" viewBox="0 0 64 64"><rect x="10" y="6" width="38" height="52" rx="5" fill="url(#gPale)"/><path d="M18 17h14M18 25h22M18 33h16" stroke="#8FA3D9" stroke-width="3.5" stroke-linecap="round"/><circle cx="43" cy="45" r="14" fill="url(#gBlue)"/><path d="M47.5 40.500c-1-1.6-2.7-2.2-4.5-2.2-2.6 0-4.5 1.3-4.5 3.3 0 4.6 9.3 2.2 9.3 6.9 0 2.1-2 3.4-4.8 3.4-2.1 0-4-.8-5-2.500M43 35.500v19" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></symbol>
-    <symbol id="i-calls" viewBox="0 0 64 64"><rect x="8" y="7" width="29" height="51" rx="7" fill="url(#gNavy)"/><rect x="12" y="12" width="21" height="38" rx="3" fill="#DCE6FF"/><path d="M19 54h7" stroke="#8FA3D9" stroke-width="2" stroke-linecap="round"/><path d="M27 15h25a7 7 0 0 1 7 7v10a7 7 0 0 1-7 7H38l-8 7v-7h-3a5 5 0 0 1-5-5V20a5 5 0 0 1 5-5z" fill="url(#gBlue)"/><circle cx="32" cy="27" r="2.6" fill="#fff"/><circle cx="41" cy="27" r="2.6" fill="#fff"/><circle cx="50" cy="27" r="2.6" fill="#fff"/></symbol>
-    <symbol id="i-leads" viewBox="0 0 64 64"><path d="M10 8h13v25a9 9 0 0 0 18 0V8h13v25c0 12.2-9.8 22-22 22s-22-9.8-22-22z" fill="url(#gBlue)"/><path d="M10 8h13v10H10zM41 8h13v10H41z" fill="url(#gPale)"/><path d="M15 26v8c0 5 2 9.5 5.5 12.5" stroke="#fff" stroke-opacity=".5" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
-    <symbol id="i-schedule" viewBox="0 0 64 64"><rect x="7" y="11" width="50" height="46" rx="7" fill="url(#gPale)"/><path d="M7 18a7 7 0 0 1 7-7h36a7 7 0 0 1 7 7v7H7z" fill="url(#gBlue)"/><path d="M20 6v10M44 6v10" stroke="#16225E" stroke-width="5" stroke-linecap="round"/><g fill="#A9BCF2"><rect x="15" y="31" width="8" height="7" rx="2"/><rect x="28" y="31" width="8" height="7" rx="2"/><rect x="15" y="43" width="8" height="7" rx="2"/><rect x="41" y="43" width="8" height="7" rx="2"/></g><rect x="41" y="31" width="8" height="7" rx="2" fill="#FFBF47"/><rect x="28" y="43" width="8" height="7" rx="2" fill="#2F5BFF"/></symbol>
-    <symbol id="i-invoices" viewBox="0 0 64 64"><path d="M12 6h40v50l-6.7-4.500L38.7 56 32 51.5 25.3 56l-6.6-4.500L12 56z" fill="url(#gPale)"/><path d="M20 17h24M20 25h15M20 33h11" stroke="#8FA3D9" stroke-width="3.5" stroke-linecap="round"/><rect x="33" y="36" width="24" height="17" rx="4" fill="url(#gBlue)"/><path d="M33 41.500h24" stroke="#16225E" stroke-width="4"/></symbol>
-    <symbol id="i-marketing" viewBox="0 0 64 64"><path d="M20 39h9l3.5 15a3 3 0 0 1-3 3.700h-4a3 3 0 0 1-3-2.400z" fill="#8FA3D9"/><path d="M15 21h15v19H15a9.5 9.5 0 0 1 0-19z" fill="url(#gNavy)"/><path d="M29 21 49 9a2 2 0 0 1 3 1.700v39.600a2 2 0 0 1-3 1.700L29 40z" fill="url(#gBlue)"/><path d="M34 23.5 47 16" stroke="#fff" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round"/><path d="M57 25a8 8 0 0 1 0 11" stroke="#FFBF47" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  </defs>
-</svg>
-
-<header class="brand"><!-- Not a link: this page stands alone. --><img src="/assets/icon-192.png" alt="" width="26" height="26">Tuned Tech</header>
-
-<div class="stage" id="stage" aria-hidden="true">
-  <div class="sky"><i class="day"></i><i class="gold"></i><i class="dusk"></i><i class="night"></i><b class="stars"></b><b class="stars two"></b><u class="sun"></u><u class="moon"></u></div>
-  <div class="street">
-    <!-- 1: buildings and ground, darkened by CSS as the day ends -->
-    <svg class="far" viewBox="0 0 620 470">
-      <g class="cloud c1" fill="#fff"><ellipse cx="300" cy="62" rx="42" ry="12"/><ellipse cx="322" cy="54" rx="27" ry="15"/><ellipse cx="282" cy="56" rx="20" ry="11"/></g>
-      <g class="cloud c2" fill="#fff"><ellipse cx="520" cy="96" rx="36" ry="10"/><ellipse cx="538" cy="89" rx="22" ry="13"/></g>
-      <g fill="#C6D3F6"><path d="M-470 382V232L-410.0 198L-350 232V382z"/><path d="M-330 382V192L-282.0 158L-234 192V382z"/><path d="M-215 382V242L-150.0 208L-85 242V382z"/><path d="M-70 382V182L-25.0 148L20 182V382z"/><path d="M398 382V232L441.0 198L484 232V382z"/><path d="M478 382V186L530.0 152L582 186V382z"/><path d="M576 382V244L622.0 210L668 244V382z"/><path d="M662 382V202L722.0 168L782 202V382z"/><path d="M790 382V232L838.0 198L886 232V382z"/><path d="M880 382V182L945.0 148L1010 182V382z"/><path d="M1015 382V232L1070.0 198L1125 232V382z"/></g>
-      <g fill="#DFE8FF"><rect x="414" y="250" width="16" height="20" rx="2"/><rect x="446" y="250" width="16" height="20" rx="2"/><rect x="414" y="292" width="16" height="20" rx="2"/><rect x="446" y="292" width="16" height="20" rx="2"/><rect x="500" y="206" width="16" height="20" rx="2"/><rect x="540" y="206" width="16" height="20" rx="2"/><rect x="500" y="250" width="16" height="20" rx="2"/><rect x="540" y="250" width="16" height="20" rx="2"/><rect x="500" y="294" width="16" height="20" rx="2"/><rect x="540" y="294" width="16" height="20" rx="2"/><rect x="596" y="262" width="16" height="20" rx="2"/><rect x="630" y="262" width="16" height="20" rx="2"/><rect x="596" y="304" width="16" height="20" rx="2"/><rect x="630" y="304" width="16" height="20" rx="2"/><rect x="-46" y="214" width="16" height="20" rx="2"/><rect x="-10" y="214" width="16" height="20" rx="2"/><rect x="-190" y="266" width="16" height="20" rx="2"/><rect x="-150" y="266" width="16" height="20" rx="2"/></g>
-      <g fill="#A9C3B4"><circle cx="476" cy="352" r="20"/><circle cx="496" cy="360" r="15"/><circle cx="604" cy="356" r="18"/><circle cx="626" cy="348" r="22"/><circle cx="648" cy="360" r="15"/></g>
-      <g><rect x="-216" y="160" width="250" height="222" fill="#DDE4F5"/><rect x="-222" y="150" width="262" height="14" rx="3" fill="#B9C6E6"/><g fill="#AFC0EA"><rect x="-190" y="190" width="26" height="34" rx="3"/><rect x="-190" y="252" width="26" height="34" rx="3"/><rect x="-142" y="190" width="26" height="34" rx="3"/><rect x="-142" y="252" width="26" height="34" rx="3"/><rect x="-94" y="190" width="26" height="34" rx="3"/><rect x="-94" y="252" width="26" height="34" rx="3"/><rect x="-46" y="190" width="26" height="34" rx="3"/><rect x="-46" y="252" width="26" height="34" rx="3"/></g><rect x="-216" y="318" width="250" height="64" fill="#C5D0EC"/></g>
-      <g><rect x="664" y="176" width="230" height="206" fill="#DDE4F5"/><rect x="658" y="166" width="242" height="14" rx="3" fill="#B9C6E6"/><g fill="#AFC0EA"><rect x="690" y="206" width="26" height="34" rx="3"/><rect x="690" y="268" width="26" height="34" rx="3"/><rect x="738" y="206" width="26" height="34" rx="3"/><rect x="738" y="268" width="26" height="34" rx="3"/><rect x="786" y="206" width="26" height="34" rx="3"/><rect x="786" y="268" width="26" height="34" rx="3"/><rect x="834" y="206" width="26" height="34" rx="3"/><rect x="834" y="268" width="26" height="34" rx="3"/></g></g>
-      <rect x="-900" y="380" width="2500" height="40" fill="#E9EDF7"/><rect x="-900" y="380" width="2500" height="5" fill="#0B1236" opacity=".07"/>
-      <rect x="-900" y="418" width="2500" height="9" fill="#C3CCE0"/><rect x="-900" y="427" width="2500" height="900" fill="#AEB9D2"/>
-      <g fill="#EEF2FB" opacity=".8"><rect x="-880" y="462" width="58" height="6" rx="3"/><rect x="-768" y="462" width="58" height="6" rx="3"/><rect x="-656" y="462" width="58" height="6" rx="3"/><rect x="-544" y="462" width="58" height="6" rx="3"/><rect x="-432" y="462" width="58" height="6" rx="3"/><rect x="-320" y="462" width="58" height="6" rx="3"/><rect x="-208" y="462" width="58" height="6" rx="3"/><rect x="-96" y="462" width="58" height="6" rx="3"/><rect x="16" y="462" width="58" height="6" rx="3"/><rect x="128" y="462" width="58" height="6" rx="3"/><rect x="240" y="462" width="58" height="6" rx="3"/><rect x="352" y="462" width="58" height="6" rx="3"/><rect x="464" y="462" width="58" height="6" rx="3"/><rect x="576" y="462" width="58" height="6" rx="3"/><rect x="688" y="462" width="58" height="6" rx="3"/><rect x="800" y="462" width="58" height="6" rx="3"/><rect x="912" y="462" width="58" height="6" rx="3"/><rect x="1024" y="462" width="58" height="6" rx="3"/><rect x="1136" y="462" width="58" height="6" rx="3"/><rect x="1248" y="462" width="58" height="6" rx="3"/><rect x="1360" y="462" width="58" height="6" rx="3"/><rect x="1472" y="462" width="58" height="6" rx="3"/></g>
-      <!-- the shop -->
-      <rect x="40" y="110" width="350" height="272" fill="url(#gNavy)"/>
-      <rect class="roof" x="33" y="98" width="364" height="17" rx="3" fill="#0E1747"/><rect x="33" y="115" width="364" height="3" fill="#C9D6FF" opacity=".45"/>
-      <path d="M40 366h350v16H40z" fill="#0E1747"/>
-      <rect x="56" y="246" width="190" height="118" rx="4" fill="#F5F7FD"/><rect x="258" y="250" width="96" height="132" rx="4" fill="#F5F7FD"/>
-    </svg>
-    <!-- 2: everything that is lit, so it keeps glowing after dark -->
-    <svg class="lit" viewBox="0 0 620 470">
-      <g class="glow" fill="#FFD98F"><rect x="414" y="250" width="16" height="20" rx="2"/><rect x="414" y="292" width="16" height="20" rx="2"/><rect x="446" y="292" width="16" height="20" rx="2"/><rect x="500" y="206" width="16" height="20" rx="2"/><rect x="540" y="206" width="16" height="20" rx="2"/><rect x="540" y="250" width="16" height="20" rx="2"/><rect x="500" y="294" width="16" height="20" rx="2"/><rect x="540" y="294" width="16" height="20" rx="2"/><rect x="596" y="262" width="16" height="20" rx="2"/><rect x="596" y="304" width="16" height="20" rx="2"/><rect x="630" y="304" width="16" height="20" rx="2"/><rect x="-142" y="190" width="26" height="34" rx="3"/><rect x="-94" y="252" width="26" height="34" rx="3"/><rect x="-46" y="190" width="26" height="34" rx="3"/><rect x="-190" y="252" width="26" height="34" rx="3"/><rect x="690" y="206" width="26" height="34" rx="3"/><rect x="786" y="206" width="26" height="34" rx="3"/><rect x="738" y="268" width="26" height="34" rx="3"/><rect x="834" y="268" width="26" height="34" rx="3"/></g>
-      <circle class="glow" cx="416" cy="169" r="74" fill="url(#gGlow)"/>
-      <path class="glow" d="M56 384h190l44 60H20z" fill="url(#gSpill)"/><path class="glow" d="M262 384h88l22 60h-120z" fill="url(#gSpill)"/>
-      <rect x="62" y="252" width="178" height="106" fill="url(#gWarm)"/>
-      <path d="M100 252v14M202 252v14" stroke="#7A6A50" stroke-width="1.5"/><g fill="#3A2F22"><path d="M91 270h18l-3-6H94zM193 270h18l-3-6h-12z"/></g><circle cx="100" cy="272" r="5" fill="#fff"/><circle cx="202" cy="272" r="5" fill="#fff"/><circle cx="100" cy="274" r="22" fill="#FFF1CF" opacity=".6"/><circle cx="202" cy="274" r="22" fill="#FFF1CF" opacity=".6"/>
-      <rect x="62" y="340" width="178" height="18" fill="#DDBF92"/><rect x="62" y="340" width="178" height="4" fill="#C9A77C"/>
-      <g id="display"><use href="#i-other" x="118" y="276" width="66" height="66"/></g>
-      <path d="M80 252h26L62 330v-46z" fill="#fff" opacity=".28"/>
-      <rect x="264" y="256" width="84" height="126" fill="url(#gWarm)"/><path d="M264 344h84M306 256v126" stroke="#F5F7FD" stroke-width="5"/><rect x="311" y="312" width="4" height="22" rx="2" fill="#B98F55"/>
-      <g id="hours"><path d="M286 278l20-13 20 13" stroke="#B98F55" stroke-width="1.5" fill="none"/><rect x="278" y="278" width="56" height="20" rx="4" fill="#2F5BFF"/><text x="306" y="292.5" text-anchor="middle" class="tag" id="hoursText">OPEN</text></g>
-      <!-- sign -->
-      <g id="sign"><rect x="66" y="126" width="298" height="54" rx="27" fill="#0A1138"/><rect x="71" y="131" width="288" height="44" rx="22" fill="none" stroke="#C9D6FF" stroke-width="1.5" opacity=".75"/><text x="215" y="163" text-anchor="middle" class="signText" id="signText">Your Business</text></g>
-    </svg>
-    <!-- 3: awning, plants, people, van -->
-    <svg class="near" viewBox="0 0 620 470">
-      <rect x="38" y="188" width="354" height="8" rx="3" fill="#0A1138"/><rect x="45" y="194" width="340" height="38" fill="url(#pStripe)"/>
-      <path d="M45 231a17 15 0 0 0 34 0z" fill="#2F5BFF"/><path d="M79 231a17 15 0 0 0 34 0z" class="awn" fill="#EAF0FF"/><path d="M113 231a17 15 0 0 0 34 0z" fill="#2F5BFF"/><path d="M147 231a17 15 0 0 0 34 0z" class="awn" fill="#EAF0FF"/><path d="M181 231a17 15 0 0 0 34 0z" fill="#2F5BFF"/><path d="M215 231a17 15 0 0 0 34 0z" class="awn" fill="#EAF0FF"/><path d="M249 231a17 15 0 0 0 34 0z" fill="#2F5BFF"/><path d="M283 231a17 15 0 0 0 34 0z" class="awn" fill="#EAF0FF"/><path d="M317 231a17 15 0 0 0 34 0z" fill="#2F5BFF"/><path d="M351 231a17 15 0 0 0 34 0z" class="awn" fill="#EAF0FF"/>
-      <rect x="45" y="194" width="340" height="38" fill="url(#gAwn)"/>
-      <g transform="translate(50 382)"><path d="M-15-29h30l-4 29h-22z" fill="#D9825B"/><rect x="-17" y="-32" width="34" height="6" rx="2" fill="#C46F48"/><path d="M0-30C-20-50-23-70-10-77-7-60-3-45 0-30z" fill="#4E8F62"/><path d="M0-30C19-49 22-73 9-81 6-62 3-45 0-30z" fill="#62A877"/><path d="M0-30C-3-50 0-75 2-87 6-70 4-45 0-30z" fill="#3F7E53"/></g><g transform="translate(372 382)"><path d="M-15-29h30l-4 29h-22z" fill="#D9825B"/><rect x="-17" y="-32" width="34" height="6" rx="2" fill="#C46F48"/><path d="M0-30C-20-50-23-70-10-77-7-60-3-45 0-30z" fill="#4E8F62"/><path d="M0-30C19-49 22-73 9-81 6-62 3-45 0-30z" fill="#62A877"/><path d="M0-30C-3-50 0-75 2-87 6-70 4-45 0-30z" fill="#3F7E53"/></g><g transform="translate(416 0)"><ellipse cx="0" cy="409" rx="17" ry="3.5" fill="#0B1236" opacity=".18"/><rect x="-3.5" y="180" width="7" height="228" rx="2.5" fill="#2B3557"/><rect x="-9" y="390" width="18" height="19" rx="3" fill="#2B3557"/><path d="M-14 158h28l-7-10H-7z" fill="#2B3557"/><path d="M-11 158h22l-4 23h-14z" fill="#FFF3D2" stroke="#2B3557" stroke-width="3"/></g>
-      <g id="van" class="van"><g transform="translate(424 316)">
-        <ellipse cx="94" cy="98" rx="96" ry="6" fill="#0B1236" opacity=".18"/>
-        <path class="body" d="M44 6h130a12 12 0 0 1 12 12v66a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V62c0-6 3-9 8-11l14-5L36 14c1.7-5 4-8 8-8z" fill="#fff"/><path d="M2 68h184v16a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6z" fill="#2F5BFF"/>
-        <path d="M42 16h24v30H31l8-26c.8-2.7 1.5-4 3-4z" fill="#BCD0FF"/><path d="M46 16h9L42 46h-9z" fill="#fff" opacity=".5"/><path d="M73 10v78" stroke="#D5DEF2" stroke-width="2"/><rect x="62" y="54" width="9" height="3.5" rx="1.7" fill="#A9B7D8"/>
-        <rect x="0" y="62" width="9" height="9" rx="3" fill="#FFD36B"/><circle cx="128" cy="37" r="25" fill="#EEF3FF"/><g id="vanIcon"></g>
-        <g fill="#121A3D"><circle cx="42" cy="90" r="15"/><circle cx="146" cy="90" r="15"/></g><g fill="#C3CCE0"><circle cx="42" cy="90" r="7"/><circle cx="146" cy="90" r="7"/></g>
-      </g></g>
-      <g id="crew"></g>
-      <g id="notes"></g>
-    </svg>
+<body>
+  <div class="bar" id="bar" hidden>
+    <button type="button" class="back" id="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button>
+    <div class="track" id="track" role="img"></div>
   </div>
-</div>
 
-  <main class="sheet" id="sheet">
-    <div class="bar" id="bar" hidden>
-      <button type="button" class="back" id="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <div class="track"><i id="fill"></i></div>
-      <span class="count" id="count"></span>
-    </div>
-    <div class="intro" id="intro">
-      <h1>Want AI set up in your business?</h1>
-      <p class="prose">Answer a few quick questions. We'll tell you whether we can help.</p>
-    </div>
+  <main>
+    <section class="intro" id="intro">
+      <h1 id="introTitle" tabindex="-1"><span style="--n:0">The quotes.</span> <span style="--n:1">The calls.</span> <span style="--n:2">The follow-ups.</span> <span style="--n:3">The schedule.</span> <span style="--n:4">The invoices.</span> <span style="--n:5">All you.</span></h1>
+      <div>
+        <p>It doesn’t have to be. Answer seven quick questions and we’ll tell you whether AI is any use in your business, and whether we can help.</p>
+        <button type="button" class="next start" id="start">Start</button>
+      </div>
+    </section>
 
     <!-- Same Web3Forms key as /start/. Leads arrive by email at
          hello.tunedtech@gmail.com with a subject starting "AI lead". -->
@@ -454,120 +187,150 @@ footer details p { margin-bottom: 0.75rem; }
       <input type="hidden" name="from_name" value="Tuned Tech AI page">
       <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-      <fieldset data-step="for" data-auto data-time="morning">
-        <legend tabindex="-1">Who is this for?</legend>
-        <div class="options">
-          <label><input type="radio" name="For" value="My own business">My own business<span class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span></label>
-          <label><input type="radio" name="For" value="Clients">Clients I work with<span class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span></label>
+      <section class="step" data-step="job" data-field="Job">
+        <div class="ask"><h2 id="q-job" tabindex="-1">Which job would you hand off first?</h2></div>
+        <div>
+          <div class="options" role="radiogroup" aria-labelledby="q-job">
+            <label><input type="radio" name="Job" value="Quotes and estimates">Quotes and estimates</label>
+            <label><input type="radio" name="Job" value="Calls and texts">Calls and texts</label>
+            <label><input type="radio" name="Job" value="Following up">Following up with customers</label>
+            <label><input type="radio" name="Job" value="Scheduling">Scheduling</label>
+            <label><input type="radio" name="Job" value="Invoices and getting paid">Invoices and getting paid</label>
+            <label><input type="radio" name="Job" value="Marketing">Marketing</label>
+            <label><input type="radio" name="Job" value="Something else">Something else</label>
+          </div>
+          <label class="field" id="otherJob"><span>What is it?</span><input type="text" name="Other job" maxlength="80" enterkeyhint="next"></label>
         </div>
-      </fieldset>
+      </section>
 
-      <fieldset data-step="trade" data-auto data-time="day">
-        <legend tabindex="-1" data-clients="What trade are your clients in?">What's your trade?</legend>
-        <div class="options two">
-          <label><svg aria-hidden="true"><use href="#i-renovation"/></svg><input type="radio" name="Trade" value="Renovation">Renovation</label>
-          <label><svg aria-hidden="true"><use href="#i-roofing"/></svg><input type="radio" name="Trade" value="Roofing">Roofing</label>
-          <label><svg aria-hidden="true"><use href="#i-plumbing"/></svg><input type="radio" name="Trade" value="Plumbing">Plumbing</label>
-          <label><svg aria-hidden="true"><use href="#i-electrical"/></svg><input type="radio" name="Trade" value="Electrical">Electrical</label>
-          <label><svg aria-hidden="true"><use href="#i-hvac"/></svg><input type="radio" name="Trade" value="Heating and air">Heating and air</label>
-          <label><svg aria-hidden="true"><use href="#i-landscaping"/></svg><input type="radio" name="Trade" value="Landscaping">Landscaping</label>
-          <label><svg aria-hidden="true"><use href="#i-restaurant"/></svg><input type="radio" name="Trade" value="Restaurant">Restaurant</label>
-          <label><svg aria-hidden="true"><use href="#i-other"/></svg><input type="radio" name="Trade" value="Something else">Something else</label>
+      <!-- The question and its answers depend on the job; see DETAIL below. -->
+      <section class="step" data-step="detail" data-field="Detail" hidden>
+        <div class="ask"><h2 id="q-detail" tabindex="-1"></h2></div>
+        <div><div class="options" id="detail" role="radiogroup" aria-labelledby="q-detail"></div></div>
+      </section>
+
+      <section class="step" data-step="tried">
+        <div class="ask"><h2 id="q-tried" tabindex="-1">What have you already tried?</h2><p class="sub">Pick all that apply.</p></div>
+        <div>
+          <div class="options" role="group" aria-labelledby="q-tried">
+            <label><input type="checkbox" name="Tried" value="Nothing yet" data-alone>Nothing yet</label>
+            <label><input type="checkbox" name="Tried" value="ChatGPT or something like it">ChatGPT or something like it</label>
+            <label><input type="checkbox" name="Tried" value="A setup from a video">A setup I got from a video</label>
+            <label><input type="checkbox" name="Tried" value="Software for the business">Software for the business</label>
+            <label><input type="checkbox" name="Tried" value="Paid someone to fix it">Paid someone to fix it</label>
+          </div>
+          <label class="field"><span>How did it go? <small>(optional)</small></span><textarea name="How it went" maxlength="600" rows="2"></textarea></label>
         </div>
-        <label class="field" id="otherTrade"><span>Which trade?</span><input type="text" name="Other trade" maxlength="60" enterkeyhint="next" placeholder="Painting, cleaning, auto repair"></label>
-      </fieldset>
+      </section>
 
-      <fieldset data-step="team" data-auto data-time="day">
-        <legend tabindex="-1" data-clients="How many people does a typical client have?">How many people work there?</legend>
-        <div class="options">
-          <label><span class="people"><svg viewBox="4 3 84 29.5" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="M6 32c0-8 4-12 10-12s10 4 10 12z" fill="#2F5BFF" stroke="#fff" stroke-width="1.5"/><circle cx="16" cy="12" r="6.5" fill="#D9A47E" stroke="#fff" stroke-width="1.5"/></svg></span><input type="radio" name="Team size" value="1"><span data-clients="Just 1">Just me</span><span class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span></label>
-          <label><span class="people"><svg viewBox="4 3 84 29.5" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="M30 32c0-8 4-12 10-12s10 4 10 12z" fill="#8EA6EE" stroke="#fff" stroke-width="1.5"/><circle cx="40" cy="12" r="6.5" fill="#8D5A3B" stroke="#fff" stroke-width="1.5"/><path d="M18 32c0-8 4-12 10-12s10 4 10 12z" fill="#1A2868" stroke="#fff" stroke-width="1.5"/><circle cx="28" cy="12" r="6.5" fill="#F0D2BE" stroke="#fff" stroke-width="1.5"/><path d="M6 32c0-8 4-12 10-12s10 4 10 12z" fill="#2F5BFF" stroke="#fff" stroke-width="1.5"/><circle cx="16" cy="12" r="6.5" fill="#D9A47E" stroke="#fff" stroke-width="1.5"/></svg></span><input type="radio" name="Team size" value="2 to 5">2 to 5<span class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span></label>
-          <label><span class="people"><svg viewBox="4 3 84 29.5" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="M54 32c0-8 4-12 10-12s10 4 10 12z" fill="#26358A" stroke="#fff" stroke-width="1.5"/><circle cx="64" cy="12" r="6.5" fill="#C68B62" stroke="#fff" stroke-width="1.5"/><path d="M42 32c0-8 4-12 10-12s10 4 10 12z" fill="#5878E0" stroke="#fff" stroke-width="1.5"/><circle cx="52" cy="12" r="6.5" fill="#E8B896" stroke="#fff" stroke-width="1.5"/><path d="M30 32c0-8 4-12 10-12s10 4 10 12z" fill="#8EA6EE" stroke="#fff" stroke-width="1.5"/><circle cx="40" cy="12" r="6.5" fill="#8D5A3B" stroke="#fff" stroke-width="1.5"/><path d="M18 32c0-8 4-12 10-12s10 4 10 12z" fill="#1A2868" stroke="#fff" stroke-width="1.5"/><circle cx="28" cy="12" r="6.5" fill="#F0D2BE" stroke="#fff" stroke-width="1.5"/><path d="M6 32c0-8 4-12 10-12s10 4 10 12z" fill="#2F5BFF" stroke="#fff" stroke-width="1.5"/><circle cx="16" cy="12" r="6.5" fill="#D9A47E" stroke="#fff" stroke-width="1.5"/></svg></span><input type="radio" name="Team size" value="6 to 15">6 to 15<span class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span></label>
-          <label><span class="people"><svg viewBox="4 3 84 29.5" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="M66 32c0-8 4-12 10-12s10 4 10 12z" fill="#A9BCF2" stroke="#fff" stroke-width="1.5"/><circle cx="76" cy="12" r="6.5" fill="#F5D6C6" stroke="#fff" stroke-width="1.5"/><path d="M54 32c0-8 4-12 10-12s10 4 10 12z" fill="#26358A" stroke="#fff" stroke-width="1.5"/><circle cx="64" cy="12" r="6.5" fill="#C68B62" stroke="#fff" stroke-width="1.5"/><path d="M42 32c0-8 4-12 10-12s10 4 10 12z" fill="#5878E0" stroke="#fff" stroke-width="1.5"/><circle cx="52" cy="12" r="6.5" fill="#E8B896" stroke="#fff" stroke-width="1.5"/><path d="M30 32c0-8 4-12 10-12s10 4 10 12z" fill="#8EA6EE" stroke="#fff" stroke-width="1.5"/><circle cx="40" cy="12" r="6.5" fill="#8D5A3B" stroke="#fff" stroke-width="1.5"/><path d="M18 32c0-8 4-12 10-12s10 4 10 12z" fill="#1A2868" stroke="#fff" stroke-width="1.5"/><circle cx="28" cy="12" r="6.5" fill="#F0D2BE" stroke="#fff" stroke-width="1.5"/><path d="M6 32c0-8 4-12 10-12s10 4 10 12z" fill="#2F5BFF" stroke="#fff" stroke-width="1.5"/><circle cx="16" cy="12" r="6.5" fill="#D9A47E" stroke="#fff" stroke-width="1.5"/></svg></span><input type="radio" name="Team size" value="16 or more">16 or more<span class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span></label>
+      <section class="step" data-step="trade" data-field="Trade">
+        <div class="ask"><h2 id="q-trade" tabindex="-1">What’s your trade?</h2></div>
+        <div>
+          <div class="options two" role="radiogroup" aria-labelledby="q-trade">
+            <label><input type="radio" name="Trade" value="Renovation">Renovation</label>
+            <label><input type="radio" name="Trade" value="Roofing">Roofing</label>
+            <label><input type="radio" name="Trade" value="Plumbing">Plumbing</label>
+            <label><input type="radio" name="Trade" value="Electrical">Electrical</label>
+            <label><input type="radio" name="Trade" value="Heating and air">Heating and air</label>
+            <label><input type="radio" name="Trade" value="Landscaping">Landscaping</label>
+            <label><input type="radio" name="Trade" value="Restaurant">Restaurant</label>
+            <label><input type="radio" name="Trade" value="Something else">Something else</label>
+            <label class="wide"><input type="radio" name="Trade" value="Clients">I want this for my clients</label>
+          </div>
+          <label class="field" id="otherTrade"><span id="otherTradeLabel">Which trade?</span><input type="text" name="Other trade" maxlength="60" enterkeyhint="next"></label>
         </div>
-      </fieldset>
+      </section>
 
-      <fieldset data-step="time" data-time="day">
-        <legend tabindex="-1" data-clients="What eats most of their time?">What eats most of your time?</legend>
-        <p class="hint prose">Pick as many as you like.</p>
-        <div class="options two many">
-          <label><svg aria-hidden="true"><use href="#i-quotes"/></svg><input type="checkbox" name="Eats time" value="Quotes and estimates">Quotes and estimates</label>
-          <label><svg aria-hidden="true"><use href="#i-calls"/></svg><input type="checkbox" name="Eats time" value="Calls and messages">Calls and messages</label>
-          <label><svg aria-hidden="true"><use href="#i-leads"/></svg><input type="checkbox" name="Eats time" value="Chasing leads">Chasing leads</label>
-          <label><svg aria-hidden="true"><use href="#i-schedule"/></svg><input type="checkbox" name="Eats time" value="Scheduling">Scheduling</label>
-          <label><svg aria-hidden="true"><use href="#i-invoices"/></svg><input type="checkbox" name="Eats time" value="Invoices and payments">Invoices and payments</label>
-          <label><svg aria-hidden="true"><use href="#i-marketing"/></svg><input type="checkbox" name="Eats time" value="Marketing">Marketing</label>
+      <section class="step" data-step="team" data-field="Team size">
+        <div class="ask"><h2 id="q-team" tabindex="-1">How many people are on your team?</h2></div>
+        <div>
+          <div class="options" role="radiogroup" aria-labelledby="q-team">
+            <label><input type="radio" name="Team size" value="1"><span id="solo">Just me</span></label>
+            <label><input type="radio" name="Team size" value="2 to 5">2 to 5</label>
+            <label><input type="radio" name="Team size" value="6 to 15">6 to 15</label>
+            <label><input type="radio" name="Team size" value="16 or more">16 or more</label>
+          </div>
         </div>
-        <label class="field"><span>In your own words <small>(optional)</small></span>
-          <textarea name="Time in their words" maxlength="600" rows="2" placeholder="What would you hand off tomorrow?"></textarea></label>
-      </fieldset>
+      </section>
 
-      <fieldset data-step="tried" data-time="gold">
-        <legend tabindex="-1">What have you tried so far?</legend>
-        <div class="options many">
-          <label><input type="checkbox" name="Tried" value="Nothing yet" data-alone>Nothing yet<span class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span></label>
-          <label><input type="checkbox" name="Tried" value="ChatGPT or something like it">ChatGPT or something like it<span class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span></label>
-          <label><input type="checkbox" name="Tried" value="Software for the business">Software for the business<span class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span></label>
-          <label><input type="checkbox" name="Tried" value="Paid someone to set it up">Paid someone to set it up<span class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span></label>
+      <section class="step" data-step="budget" data-field="Budget">
+        <div class="ask"><h2 id="q-budget" tabindex="-1">What could you put toward fixing it?</h2></div>
+        <div>
+          <div class="options" role="radiogroup" aria-labelledby="q-budget">
+            <label><input type="radio" name="Budget" value="Not sure yet">Not sure yet</label>
+            <label><input type="radio" name="Budget" value="Under $500">Under $500</label>
+            <label><input type="radio" name="Budget" value="$500 to $2,000">$500 to $2,000</label>
+            <label><input type="radio" name="Budget" value="$2,000 to $5,000">$2,000 to $5,000</label>
+            <label><input type="radio" name="Budget" value="Over $5,000">Over $5,000</label>
+          </div>
         </div>
-        <label class="field"><span>How did it go? <small>(optional)</small></span>
-          <textarea name="How it went" maxlength="600" rows="2"></textarea></label>
-      </fieldset>
+      </section>
 
-      <fieldset data-step="budget" data-auto data-time="gold">
-        <legend tabindex="-1">What's your rough budget?</legend>
-        <div class="options">
-          <label><input type="radio" name="Budget" value="Not sure yet">Not sure yet<span class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span></label>
-          <label><input type="radio" name="Budget" value="Under $500">Under $500<span class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span></label>
-          <label><input type="radio" name="Budget" value="$500 to $2,000">$500 to $2,000<span class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span></label>
-          <label><input type="radio" name="Budget" value="$2,000 to $5,000">$2,000 to $5,000<span class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span></label>
-          <label><input type="radio" name="Budget" value="Over $5,000">Over $5,000<span class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span></label>
+      <section class="step" data-step="contact">
+        <div class="ask"><h2 id="q-contact" tabindex="-1">Where should we reply?</h2></div>
+        <div>
+          <label class="field"><span>Your name</span><input type="text" name="name" autocomplete="name" maxlength="80" enterkeyhint="next"></label>
+          <label class="field"><span>Email, phone or Instagram</span><input type="text" name="Contact" maxlength="120" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send"></label>
         </div>
-      </fieldset>
+      </section>
 
-      <fieldset data-step="contact" data-time="dusk">
-        <legend tabindex="-1">Where should we reply?</legend>
-        <label class="field"><span>Your name</span>
-          <input type="text" name="name" autocomplete="name" maxlength="80" enterkeyhint="next"></label>
-        <label class="field"><span>Email, phone or Instagram</span>
-          <input type="text" name="Contact" maxlength="120" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="you@company.com"></label>
-      </fieldset>
-
-      <p class="error" id="error" role="alert"></p>
-      <button type="submit" class="next" id="next">Send</button>
-      <p class="fine prose" id="fine">We only use this to reply to you.</p>
+      <div class="send">
+        <p class="error" id="error" role="alert"></p>
+        <button type="submit" class="next" id="next">Send</button>
+        <p class="fine" id="fine">We only use this to reply to you.</p>
+      </div>
     </form>
 
-    <footer class="prose">
-      <details>
-        <summary>Privacy</summary>
-        <p>This page sets no cookies. We count visits and which question people get to, using PostHog, but never your answers or who you are. What you send goes to Tuned Tech LLC by email, delivered by Web3Forms. We use it to reply to you and to work out whether we can help. We don't sell it or add you to a mailing list. To have it deleted, email <a href="mailto:hello.tunedtech@gmail.com">hello.tunedtech@gmail.com</a>.</p>
-      </details>
-      <p>&copy; 2026 Tuned Tech LLC</p>
-    </footer>
+    <section class="thanks" id="thanks" hidden>
+      <h2 tabindex="-1" id="thanksTitle"></h2>
+      <div>
+        <div class="note">
+          <p class="big">We’ll get back to you shortly.</p>
+          <p id="thanksWhere"></p>
+          <p>You’ll hear from us either way, even if it’s not something we can help with.</p>
+        </div>
+        <details class="recap">
+          <summary>See what you sent</summary>
+          <dl class="sent-list" id="sentList"></dl>
+        </details>
+      </div>
+    </section>
   </main>
 
-  <section class="thanks" id="thanks" hidden>
-    <h2 tabindex="-1" id="thanksTitle"></h2>
-    <p class="lead">We'll get back to you shortly.</p>
-    <p class="where prose" id="thanksWhere"></p>
-  </section>
+  <footer>
+    <details>
+      <summary>Privacy</summary>
+      <p>This page sets no cookies. We count visits and which question people get to, using PostHog, but never your answers or who you are. What you send goes to Tuned Tech LLC by email, delivered by Web3Forms. We use it to reply to you and to work out whether we can help. We don't sell it or add you to a mailing list. To have it deleted, email <a href="mailto:hello.tunedtech@gmail.com">hello.tunedtech@gmail.com</a>.</p>
+    </details>
+    <p>&copy; 2026 Tuned Tech LLC</p>
+  </footer>
 
 <script>
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var form = $('form'), steps = [].slice.call(form.querySelectorAll('fieldset'));
-  var error = $('error'), next = $('next'), back = $('back'), body = document.body;
-  var LAST = steps.length - 1, at = 0, done = false, busy = false, opened = Date.now();
+  var form = $('form'), steps = [].slice.call(form.querySelectorAll('.step'));
+  var error = $('error'), next = $('next'), back = $('back');
+  var root = document.documentElement, INTRO = -1, LAST = steps.length - 1, at = INTRO, done = false, busy = false, opened = Date.now();
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  // Second question: how that job runs today. Fixed text, never visitor input.
+  var DETAIL = {
+    'Quotes and estimates': ['How long does a customer wait for your quote?', ['Same day', 'A day or two', 'About a week', 'Some never go out']],
+    'Calls and texts': ['What happens to a call you can’t pick up?', ['It goes to voicemail', 'Someone in the office gets it', 'I call back when I can', 'It usually gets missed']],
+    'Following up': ['A customer goes quiet after your quote. Then what?', ['I check in once', 'I keep checking in', 'I follow up if I remember', 'Nothing, I move on']],
+    'Scheduling': ['Where does the schedule live right now?', ['Paper or a whiteboard', 'A phone calendar', 'Scheduling software', 'In my head']],
+    'Invoices and getting paid': ['When does the invoice go out?', ['The day the job is done', 'Later that week', 'Whenever I catch up', 'Someone else handles it']],
+    'Marketing': ['Who does the marketing now?', ['I do, when there’s time', 'Someone on the team', 'We pay someone', 'Nobody']],
+    'Something else': ['Who does it now?', ['I do', 'Someone on the team', 'We pay someone', 'It mostly doesn’t get done']]
+  };
 
   /* Counts for the "AI lead form" dashboard in PostHog: opened, question
      reached, sent. Never what anyone typed or picked. No cookies: the id lasts
      for this page view only, and the IP is blanked. The token is write-only and
      meant to be public. Add ?test to the address to keep a visit out of the
      numbers. Only the live site counts. */
-  var visit = null, reached = 0;
+  var visit = null, reached = INTRO;
   function count(event, props) {
     if (location.hostname !== 'tunedtech.co') return;
     try {
@@ -588,138 +351,71 @@ footer details p { margin-bottom: 0.75rem; }
   function all(name) {
     return [].map.call(form.querySelectorAll('[name="' + name + '"]:checked'), function (el) { return el.value; }).join(', ');
   }
-  function trade() { return val('Trade') === 'Something else' ? val('Other trade') : val('Trade'); }
+  function clients() { return val('Trade') === 'Clients'; }
+  function typedTrade() { return clients() || val('Trade') === 'Something else'; }
+  function trade() { return typedTrade() ? val('Other trade') : val('Trade'); }
+  function job() { return val('Job') === 'Something else' ? val('Other job') : val('Job'); }
 
   // What is missing on a step, or '' when it is complete.
   function missing(i) {
-    var step = steps[i].dataset.step, c = val('Contact');
-    if (step === 'for' && !val('For')) return 'Pick one to continue.';
-    if (step === 'trade' && !trade()) return val('Trade') ? 'Type the trade to continue.' : 'Pick a trade to continue.';
-    if (step === 'team' && !val('Team size')) return 'Pick a team size to continue.';
-    if (step === 'time' && !all('Eats time') && !val('Time in their words')) return 'Pick at least one, or write it in your own words.';
+    var step = steps[i].dataset.step, field = steps[i].dataset.field, c = val('Contact');
+    if (field && !val(field)) return 'Pick one to continue.';
+    if (step === 'job' && !job()) return 'Type the job to continue.';
+    if (step === 'trade' && !trade()) return 'Type the trade to continue.';
     if (step === 'tried' && !all('Tried') && !val('How it went')) return 'Pick at least one to continue.';
-    if (step === 'budget' && !val('Budget')) return 'Pick one to continue.';
-    if (step === 'contact' && !val('name')) return 'Add your name so we know who we\'re replying to.';
+    if (step === 'contact' && !val('name')) return 'Add your name so we know who we’re replying to.';
     if (step === 'contact' && !(EMAIL.test(c) || /^@[\w.]{2,30}$/.test(c) || (/^[\d\s().+-]+$/.test(c) && c.replace(/\D/g, '').length >= 7))) {
       return 'Add an email, a phone number, or an Instagram name starting with @.';
     }
     return '';
   }
 
-  /* ---------- The street. It follows the answers; the form works without it. ---------- */
-  var NS = 'http://www.w3.org/2000/svg';
-  var ICON = { Renovation: 'renovation', Roofing: 'roofing', Plumbing: 'plumbing', Electrical: 'electrical', 'Heating and air': 'hvac', Landscaping: 'landscaping', Restaurant: 'restaurant', 'Something else': 'other' };
-  var NOTE = { 'Quotes and estimates': 'quotes', 'Calls and messages': 'calls', 'Chasing leads': 'leads', Scheduling: 'schedule', 'Invoices and payments': 'invoices', Marketing: 'marketing' };
-  var SPOT = [[448, 246, -5], [510, 238, 4], [572, 248, -3], [452, 180, 4], [514, 172, -4], [574, 182, 5]];
-  var CREW = { '1': 1, '2 to 5': 3, '6 to 15': 5, '16 or more': 8 };
-  var SKIN = ['#D9A47E', '#F0D2BE', '#8D5A3B', '#E8B896', '#C68B62'], HAIR = ['#0E1538', '#3B2A20', '#1F1F1F', '#C9A27A', '#7A3E22'];
-  var TOP = ['#2F5BFF', '#E7EDFF', '#8EA6EE', '#FFBF47', '#5878E0'], LEGS = ['#1F2A44', '#3D5A99', '#2B3346', '#1A2868', '#4A5A80'];
-
-  function svg(tag, attrs, parent) {
-    var el = document.createElementNS(NS, tag);
-    for (var k in attrs) el.setAttribute(k, attrs[k]);
-    if (parent) parent.appendChild(el);
-    return el;
-  }
-  function icon(id, x, y, size, parent) { return svg('use', { href: '#i-' + id, x: x, y: y, width: size, height: size }, parent); }
-
-  function mate(i, x) {
-    var g = svg('g', { 'class': 'mate', style: 'animation-delay:' + i * 70 + 'ms' });
-    var p = svg('g', { transform: 'translate(' + x + ' ' + (302 + (i % 2) * 6) + ') scale(' + (i % 3 === 1 ? '-.5 .5) translate(-100 0' : '.5') + ')' }, g);
-    var skin = SKIN[i % 5], hair = HAIR[(i * 3 + 1) % 5], top = TOP[i % 5], legs = LEGS[i % 5];
-    // Drawn from constants only; nothing a visitor types reaches this markup.
-    p.innerHTML = '<ellipse cx="50" cy="213" rx="34" ry="6" fill="#0B1236" opacity=".2"/>' +
-      '<rect x="51" y="136" width="15" height="72" rx="7" fill="' + legs + '"/><rect x="35" y="136" width="15" height="72" rx="7" fill="' + legs + '"/><path d="M27 206q0-6 8-6h15v12H27zM46 206q0-6 8-6h13v12H46z" fill="#0B0F22"/>' +
-      '<path d="M26 84Q26 64 50 64T74 84l2 64q-26 8-52 0z" fill="' + top + '"/><path d="M56 66q18 2 18 18l2 64q-10 4-18 4z" fill="#0B1236" opacity=".12"/>' +
-      (i % 3 === 1 ? '<path d="M56 24q24 6 20 54-10-6-16-18z" fill="' + hair + '"/>' : '') +
-      '<rect x="44" y="54" width="12" height="14" fill="' + skin + '"/><circle cx="51" cy="38" r="22" fill="' + skin + '"/><circle cx="29.5" cy="42" r="4.2" fill="' + skin + '"/>' +
-      (i % 3 === 0 ? '<path d="M28 30Q30 12 52 12t23 20l-14 0q-16-2-33-2z" fill="#FFBF47"/><path d="M20 30h34v5H20q-2-3 0-5z" fill="#F0A92C"/>' : '<path d="M28 34q0-22 24-22 24 2 22 28-6-10-16-9-14-5-30 3z" fill="' + hair + '"/>') +
-      '<circle cx="37" cy="40" r="2.7" fill="#0B0F22"/><path d="M33 50q4 3 8 0" stroke="#7A4A3A" stroke-width="2" fill="none" stroke-linecap="round"/>' +
-      '<rect x="38" y="80" width="15" height="56" rx="7.5" fill="' + top + '"/><rect x="38" y="80" width="15" height="56" rx="7.5" fill="#0B1236" opacity=".14"/><circle cx="45.5" cy="136" r="7" fill="' + skin + '"/>';
-    return g;
-  }
-
-  var drawn = {};
-  function changed(key, value) { if (drawn[key] === value) return false; drawn[key] = value; return true; }
-
-  function signWords() {
-    var t = trade(), clients = val('For') === 'Clients';
-    if (!t) return clients ? 'Your Clients' : 'Your Business';
-    t = t === 'Heating and air' ? 'Heating & Air' : t.charAt(0).toUpperCase() + t.slice(1);
-    var who = val('name').split(/\s+/)[0];
-    if (!who || clients) return t;
-    who = who.charAt(0).toUpperCase() + who.slice(1);
-    return who + (/s$/i.test(who) ? '\u2019 ' : '\u2019s ') + t;
-  }
-
-  function scene() {
-    var words = signWords(), kind = ICON[val('Trade')], i;
-    if (changed('sign', words)) {
-      var text = $('signText');
-      text.textContent = words;
-      text.style.fontSize = '';
-      var wide = text.getComputedTextLength();
-      if (wide > 262) text.style.fontSize = Math.max(15, 34 * 262 / wide) + 'px';
-      // Swing for a new trade, not for every letter of a name.
-      if (document.activeElement.tagName !== 'INPUT' || document.activeElement.type !== 'text') {
-        $('sign').classList.remove('swing'); $('sign').getBoundingClientRect(); $('sign').classList.add('swing');
-      }
-    }
-    if (kind && changed('kind', kind)) {
-      $('display').textContent = ''; $('vanIcon').textContent = '';
-      icon(kind, 118, 276, 66, $('display'));
-      icon(kind, 111, 20, 34, $('vanIcon'));
-      $('van').classList.add('here');
-    }
-    var size = val('Team size');
-    if (changed('crew', size)) {
-      $('crew').textContent = '';
-      var n = CREW[size] || 0, gap = n > 5 ? 38 : 52;
-      for (i = 0; i < n; i++) $('crew').appendChild(mate(i, (n === 1 ? 214 : n > 5 ? 58 : n > 3 ? 66 : 84) + i * gap));
-    }
-    [].forEach.call(form.querySelectorAll('[name="Eats time"]'), function (box, k) {
-      var el = document.getElementById('note' + k);
-      if (box.checked && !el) {
-        var s = SPOT[k];
-        el = svg('g', { id: 'note' + k, 'class': 'note' }, $('notes'));
-        var g = svg('g', { transform: 'rotate(' + s[2] + ' ' + s[0] + ' ' + s[1] + ')' }, el);
-        svg('rect', { x: s[0] - 25, y: s[1] - 22, width: 50, height: 50, rx: 12, fill: '#0B1236', opacity: 0.12 }, g);
-        svg('rect', { x: s[0] - 25, y: s[1] - 25, width: 50, height: 50, rx: 12, fill: '#fff' }, g);
-        icon(NOTE[box.value], s[0] - 17, s[1] - 17, 34, g);
-      } else if (!box.checked && el) el.remove();
+  function fillDetail() {
+    var d = DETAIL[val('Job')], box = $('detail');
+    if (!d || $('q-detail').textContent === d[0]) return;   // same job: keep the answer
+    $('q-detail').textContent = d[0];
+    box.textContent = '';
+    d[1].forEach(function (text) {
+      var label = document.createElement('label'), input = document.createElement('input');
+      input.type = 'radio'; input.name = 'Detail'; input.value = text;
+      label.append(input, text); box.appendChild(label);
     });
+  }
+
+  function dark(on) {
+    root.classList.toggle('dark', on);
+    document.querySelector('meta[name="theme-color"]').content = on ? '#101010' : '#fdfdfd';
   }
 
   function show(i, moved) {
     var s = steps[i];
     at = i;
-    steps.forEach(function (el, n) { el.hidden = n !== i; el.classList.remove('enter'); });
-    body.classList.toggle('step', i > 0);
-    body.dataset.time = s.dataset.time;
-    $('fill').style.transform = 'scaleX(' + (i + 1) / steps.length + ')';
-    $('count').textContent = (i + 1) + ' of ' + steps.length;
-    $('intro').hidden = i > 0;
-    $('bar').hidden = i === 0;
+    dark(i === INTRO);
+    $('intro').hidden = i !== INTRO;
+    form.hidden = $('bar').hidden = i === INTRO;
+    if (i === INTRO) { window.scrollTo(0, 0); return; }
+    steps.forEach(function (el, n) { el.hidden = n !== i; });
+    [].forEach.call($('track').children, function (el, n) { el.classList.toggle('on', n <= i); });
+    $('track').setAttribute('aria-label', 'Question ' + (i + 1) + ' of ' + steps.length);
     $('fine').hidden = i !== LAST;
     button();
     error.textContent = '';
     if (i > reached) { reached = i; count('ai_lead_question_reached', { question: i + 1, step: s.dataset.step }); }
     if (!moved) return;
-    s.classList.add('enter');
     window.scrollTo(0, 0);
-    s.querySelector('legend').focus({ preventScroll: true });
+    s.querySelector('h2').focus({ preventScroll: true });
   }
 
   // One-tap questions move on by themselves, so the button only appears once
-  // there is something for it to do: coming back to one, or typing a trade.
+  // there is something for it to do: coming back to one, or typing an answer.
   function button() {
-    var auto = steps[at].hasAttribute('data-auto');
-    next.hidden = auto && !(val(({ 'for': 'For', trade: 'Trade', team: 'Team size', budget: 'Budget' })[steps[at].dataset.step]));
+    var field = steps[at].dataset.field;
+    next.hidden = !!field && !val(field);
     next.textContent = at === LAST ? 'Send' : 'Next';
   }
 
   function forward() {
-    var m = missing(at);
+    var m = at === INTRO ? '' : missing(at);
     if (m) { error.textContent = m; return; }
     if (at === LAST) return send();
     // One history entry per question, so a swipe back goes to the previous
@@ -739,13 +435,13 @@ footer details p { margin-bottom: 0.75rem; }
 
     var contact = val('Contact'), size = val('Team size');
     var rows = [
-      ['For', val('For')],
-      ['Trade', trade()],
-      ['Team size', size],
-      ['Eats the most time', all('Eats time')],
-      ['In their own words', val('Time in their words')],
+      ['Job to hand off first', job()],
+      [$('q-detail').textContent, val('Detail')],
       ['Tried so far', all('Tried')],
       ['How it went', val('How it went')],
+      ['For', clients() ? 'Clients' : 'My own business'],
+      ['Trade', trade()],
+      ['Team size', size === '1' ? 'Just one person' : size],
       ['Budget', val('Budget')]
     ].filter(function (r) { return r[1]; });
 
@@ -753,14 +449,13 @@ footer details p { margin-bottom: 0.75rem; }
       access_key: val('access_key'),
       from_name: val('from_name'),
       // Readable from the inbox list, and "AI lead" is one search for all of them.
-      subject: 'AI lead: ' + trade() + ', ' + (size === '1' ? '1 person' : size + ' people') +
-        (val('For') === 'Clients' ? ' (for clients)' : ' (own business)'),
+      subject: 'AI lead: ' + trade() + ', ' + (size === '1' ? '1 person' : size + ' people') + ', ' + job() + (clients() ? ' (for clients)' : ''),
       botcheck: form.elements.botcheck.checked,
       name: val('name'),
       Contact: contact
     };
     if (EMAIL.test(contact)) data.email = contact;   // makes Reply go to them
-    rows.forEach(function (r) { data[r[0]] = r[1]; });
+    rows.forEach(function (r) { data[r[0].replace(/[.?]/g, '')] = r[1]; });
 
     busy = true; next.disabled = true; next.textContent = 'Sending'; error.textContent = '';
     var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 20000);
@@ -772,72 +467,82 @@ footer details p { margin-bottom: 0.75rem; }
       signal: stop.signal
     })
       .then(function (r) { return r.json(); })
-      .then(function (d) { if (!d.success) throw new Error(d.message); count('ai_lead_sent'); thank(data.name, contact); })
+      .then(function (d) { if (!d.success) throw new Error(d.message); count('ai_lead_sent'); thank(data.name, contact, rows); })
       .catch(function () {
         count('ai_lead_send_failed');
-        error.textContent = 'That didn\'t send. Your answers are still here, so tap Send again, or email hello.tunedtech@gmail.com.';
+        error.textContent = 'That didn’t send. Your answers are still here, so tap Send again, or email hello.tunedtech@gmail.com.';
       })
       .finally(function () { clearTimeout(timer); busy = false; next.disabled = false; button(); });
   }
 
-  function thank(name, contact) {
+  function thank(name, contact, rows) {
     done = true;
     $('thanksTitle').textContent = 'Thanks, ' + name.split(/\s+/)[0] + '.';
-    $('thanksWhere').textContent = 'Your answers are in. We\'ll read them and reply to ' + contact + ', whether or not we can help.';
-    $('thanks').hidden = false;
-    document.activeElement.blur();
-    body.classList.remove('step');
-    body.classList.add('sent');
-    body.dataset.time = 'night';
-    setTimeout(function () { $('hoursText').textContent = 'CLOSED'; $('hours').classList.add('flip'); }, 900);
+    $('thanksWhere').textContent = EMAIL.test(contact) ? 'Keep an eye on ' + contact + '. If you don’t see us, check your spam folder.'
+      : contact.charAt(0) === '@' ? 'We’ll message ' + contact + ' on Instagram. If you don’t see us, check your message requests.'
+      : 'We’ll reach you on ' + contact + '.';
+    rows.forEach(function (r) {
+      if (r[0] === 'For' && !clients()) return;
+      var div = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = r[0]; dd.textContent = r[1];
+      div.append(dt, dd); $('sentList').appendChild(div);
+    });
+    form.hidden = true; $('bar').hidden = true; $('thanks').hidden = false;
+    root.classList.add('done');
     window.scrollTo(0, 0);
     $('thanksTitle').focus({ preventScroll: true });
   }
 
+  $('start').addEventListener('click', forward);
   form.addEventListener('submit', function (e) { e.preventDefault(); forward(); });
   back.addEventListener('click', function () { history.back(); });
   window.addEventListener('popstate', function (e) {
-    if (!done && !busy) show((e.state && e.state.step) || 0, true);
+    if (!done && !busy) show(e.state && e.state.step >= 0 ? e.state.step : INTRO, true);
   });
 
   form.addEventListener('change', function (e) {
     var el = e.target;
+    if (el.type !== 'radio' && el.type !== 'checkbox') return;   // typing is handled below
     error.textContent = '';
-    if (el.name === 'Trade') {
-      $('otherTrade').hidden = el.value !== 'Something else';
-      if (el.value === 'Something else') $('otherTrade').querySelector('input').focus();
+    if (el.name === 'Job') {
+      $('otherJob').hidden = el.value !== 'Something else';
+      fillDetail();
+      if (!$('otherJob').hidden) $('otherJob').querySelector('input').focus();
     }
-    if (el.name === 'For') {
-      [].forEach.call(form.querySelectorAll('[data-clients]'), function (t) {
-        t.dataset.own = t.dataset.own || t.textContent;
-        t.textContent = el.value === 'Clients' ? t.dataset.clients : t.dataset.own;
-      });
+    if (el.name === 'Trade') {
+      $('otherTrade').hidden = !typedTrade();
+      $('otherTradeLabel').textContent = clients() ? 'What trade are they in?' : 'Which trade?';
+      $('q-team').textContent = clients() ? 'How big is a typical client?' : 'How many people are on your team?';
+      $('solo').textContent = clients() ? 'One person' : 'Just me';
+      if (typedTrade()) $('otherTrade').querySelector('input').focus();
     }
     if (el.name === 'Tried' && el.checked) {     // "Nothing yet" cannot sit beside the others
       [].forEach.call(form.querySelectorAll('[name="Tried"]'), function (o) {
         if (o !== el && (el.hasAttribute('data-alone') || o.hasAttribute('data-alone'))) o.checked = false;
       });
     }
-    body.classList.add('live');
-    scene(); button();
+    button();
   });
 
-  form.addEventListener('input', function (e) { if (e.target.type === 'text') scene(); });
+  // Clear an error as soon as they type. Waiting for "change" would fire it
+  // mid-tap on the button, moving the button away and losing the tap.
+  form.addEventListener('input', function (e) {
+    if (e.target.type !== 'radio' && e.target.type !== 'checkbox') error.textContent = '';
+  });
 
   // One-tap questions move on by themselves. Keyboard arrows also fire click,
   // with detail 0, and must not skip ahead.
   form.addEventListener('click', function (e) {
-    if (e.target.type !== 'radio' || !e.detail || !steps[at].hasAttribute('data-auto')) return;
+    if (e.target.type !== 'radio' || !e.detail) return;
     var from = at;
-    setTimeout(function () { if (at === from && !missing(from)) forward(); }, 420);
+    setTimeout(function () { if (at === from && !missing(from)) forward(); }, 260);
   });
 
-  $('otherTrade').hidden = true;
+  $('otherJob').hidden = $('otherTrade').hidden = true;
+  steps.forEach(function () { $('track').appendChild(document.createElement('i')); });
   form.reset();
-  history.replaceState({ step: 0 }, '');
-  steps.forEach(function (s) { [].forEach.call(s.querySelectorAll('legend, .options > label, .field'), function (el, n) { el.style.setProperty('--i', n); }); });
-  scene();
-  show(0, false);
+  history.replaceState({ step: INTRO }, '');
+  show(INTRO, false);
   count('ai_lead_opened');
 })();
 </script>
